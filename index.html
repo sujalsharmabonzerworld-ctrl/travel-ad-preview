@@ -1,220 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tour Packages | Domestic & International</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f766e 100%);
-      color: #ffffff;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    header {
-      padding: 20px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .brand {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .badge {
-      font-size: 12px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fde68a;
-    }
-
-    main {
-      max-width: 980px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 48px 20px;
-      text-align: center;
-    }
-
-    h1 {
-      font-size: clamp(30px, 5vw, 48px);
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-
-    .subtitle {
-      font-size: 17px;
-      color: #cbd5e1;
-      max-width: 640px;
-      margin: 0 auto 38px;
-      line-height: 1.5;
-    }
-
-    .package-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-bottom: 42px;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 20px;
-      padding: 32px 24px;
-      text-decoration: none;
-      color: #ffffff;
-      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      background: rgba(255, 255, 255, 0.14);
-      border-color: #38bdf8;
-    }
-
-    .card-tag {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #7dd3fc;
-      font-weight: 700;
-    }
-
-    .card h2 {
-      font-size: 26px;
-      margin: 6px 0 8px;
-    }
-
-    .card p {
-      font-size: 15px;
-      color: #e2e8f0;
-      line-height: 1.5;
-    }
-
-    .card-cta {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      background: #0284c7;
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .card.intl .card-cta {
-      background: #d97706;
-    }
-
-    .whatsapp-box {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      padding: 24px;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .whatsapp-box p {
-      font-size: 15px;
-      color: #e2e8f0;
-      margin-bottom: 14px;
-    }
-
-    .wa-btn {
-      display: inline-block;
-      padding: 12px 24px;
-      border-radius: 999px;
-      background: #22c55e;
-      color: #052e16;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 15px;
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .wa-btn:hover {
-      background: #4ade80;
-      transform: translateY(-2px);
-    }
-
-    footer {
-      text-align: center;
-      padding: 18px;
-      font-size: 13px;
-      color: #94a3b8;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="brand">BONZER WORLD</div>
-    <div class="badge">Curated Getaways</div>
-  </header>
-
-  <main>
-    <h1>Plan Your Next Journey</h1>
-    <p class="subtitle">
-      Choose between our handpicked Domestic and International tour packages—each featuring 5 top destinations with quick highlights.
-    </p>
-
-    <div class="package-grid">
-      <a class="card" href="domestic.html">
-        <div>
-          <div class="card-tag">Within India • 5 Destinations</div>
-          <h2>Domestic Tour Packages</h2>
-          <p>Explore scenic hills, beaches, heritage escapes, and relaxing getaways across India.</p>
-        </div>
-        <span class="card-cta">Explore Domestic (5 Places) →</span>
-      </a>
-
-      <a class="card intl" href="international.html">
-        <div>
-          <div class="card-tag">Global Escapes • 5 Destinations</div>
-          <h2>International Tour Packages</h2>
-          <p>Discover tropical islands, vibrant cities, cultural landmarks, and overseas holidays.</p>
-        </div>
-        <span class="card-cta">Explore International (5 Places) →</span>
-      </a>
-    </div>
-
-    <div class="whatsapp-box">
-      <p>Need custom itinerary help or package details? Connect with us on WhatsApp.</p>
-      <a
-        class="wa-btn"
-        href="https://wa.me/919137715695?text=Hi%20Bonzer%20World%2C%20I%20would%20like%20to%20know%20more%20about%20your%20tour%20packages."
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-      >
-        Chat on WhatsApp
-      </a>
-    </div>
-  </main>
-
-  <footer>
-    © 2026 Bonzer World • All Rights Reserved
-  </footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bonzer World | 5-Star Hotels and Tour Packages</title>
+<link rel="icon" href="data:image/png;base64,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">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--r:#E31E25;--n:#1A2E5E;--m:#B103AD;--i:#E8E1D6;--c:#242424;--t:#9B866D}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:16px/1.6 Outfit,system-ui,sans-serif;color:var(--c);background:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}h1,h2,h3{color:var(--n);line-height:1.15}h2{font-size:clamp(1.7rem,3.5vw,2.6rem);margin-bottom:24px}
+.w{max-width:1200px;margin:auto;padding:0 20px}section{padding:72px 0}.iv{background:var(--i)}.nv{background:var(--n);color:#fff}.nv h2{color:#fff}
+header{position:sticky;top:0;z-index:9;background:var(--n);color:#fff}header .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:2px}.logo img{width:46px;height:46px}
+nav{display:flex;gap:22px;align-items:center}#menu{display:none;background:none;border:0;color:#fff;font-size:28px}
+.btn{display:inline-block;background:var(--r);color:#fff;border:0;border-radius:6px;padding:11px 20px;font:600 15px Outfit,sans-serif;cursor:pointer}.btn:hover{filter:brightness(.9)}
+.hero{min-height:620px;display:flex;align-items:center;background:linear-gradient(90deg,#1A2E5Eee,#1A2E5E55),url(https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=75) center/cover,var(--n);color:#fff}
+.hero h1{color:#fff;font-size:clamp(2.4rem,6vw,4.4rem);max-width:720px}.hero p{max-width:560px;margin:16px 0 30px;font-size:1.1rem}
+.search{background:#fff;color:var(--c);border-radius:12px;padding:18px;box-shadow:0 20px 50px #0006;border-top:4px solid var(--r)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chip{border:1px solid var(--t);background:#fff;color:var(--n);border-radius:6px;padding:7px 14px;cursor:pointer;font:inherit}.chip.on{background:var(--n);color:#fff}
+.fields{display:grid;grid-template-columns:2fr 1fr auto;gap:10px}input,select{width:100%;padding:12px;border:1px solid var(--t);border-radius:6px;font:inherit;background:#fff;color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
+.card{background:#fff;color:var(--c);border:1px solid #9B866D55;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #1A2E5E26}
+.ph{height:185px;position:relative;background:linear-gradient(135deg,var(--n),var(--t))}.ph img,.tile img{position:absolute;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:10px;top:10px;background:var(--m);color:#fff;font-size:12px;padding:3px 9px;border-radius:4px}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}.body .btn{margin-top:auto;text-align:center}small{color:#666}.price{font-size:1.35rem;font-weight:700;color:var(--n)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}.tile{position:relative;border-radius:10px;overflow:hidden;background:var(--n);color:#fff;border:0;cursor:pointer;font:600 1.3rem Outfit,sans-serif}.tile:first-child{grid-area:span 2/span 2}
+.tile span{position:absolute;inset:0;display:flex;align-items:end;padding:16px;background:linear-gradient(transparent 45%,#1A2E5Edd)}
+footer{background:var(--c);color:#fff;padding:40px 0}#fab{position:fixed;right:16px;bottom:16px;z-index:8;box-shadow:0 6px 20px #0005}
+@media(max-width:860px){#menu{display:block}nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--n);flex-direction:column;padding:20px}nav.open{display:flex}.fields{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr;grid-auto-rows:160px}section{padding:50px 0}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#home"><img src="data:image/png;base64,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" alt="Bonzer World logo">BONZER WORLD</a><button id="menu" aria-label="Open menu">☰</button>
+<nav id="nav"><a href="#home">Home</a><a href="#hotels">5-Star Hotels</a><a href="#packages">Tour Packages</a><a href="#offers">Offers</a><a href="#about">About Us</a><a href="#contact">Contact</a><a class="btn" data-wa="Hi Bonzer World, I have a travel enquiry.">WhatsApp Us</a></nav></div></header>
+<main>
+<div class="hero" id="home"><div class="w" style="width:100%"><h1>Discover More. Experience Better.</h1><p>Explore extraordinary destinations, exclusive luxury stays and unforgettable journeys with Bonzer World.</p>
+<form class="search" id="search"><div class="chips"><button type="button" class="chip on" data-type="hotels">5-Star Hotels</button><button type="button" class="chip" data-type="packages">Tour Packages</button></div>
+<div class="fields"><input id="q" list="places" placeholder="Where do you want to go?" aria-label="Destination"><datalist id="places"></datalist><select id="f" aria-label="Filter"></select><button class="btn">Search</button></div></form></div></div>
+<section><div class="w"><h2>Popular destinations</h2><div class="tiles" id="tiles"></div></div></section>
+<section class="iv" id="offers"><div class="w"><h2>Offers and exclusive deals</h2><div class="chips" id="ofc"></div><div class="grid" id="of"></div></div></section>
+<section id="hotels"><div class="w"><h2>Luxury 5-star hotels</h2><div class="chips" id="hc"></div><select id="sort" aria-label="Sort hotels" style="max-width:240px;margin-bottom:18px"><option value="">Recommended</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option><option value="az">Name: A to Z</option></select><div class="grid" id="hg"></div><p><small>Indicative rates per night. Photos are representative of the destination.</small></p></div></section>
+<div id="packages"></div>
+<section class="nv"><div class="w"><h2>Domestic holidays</h2><div class="grid" id="dom"></div></div></section>
+<section class="iv"><div class="w"><h2>International journeys</h2><div class="grid" id="int"></div></div></section>
+<section><div class="w"><h2>Handpicked collections</h2><div class="chips" id="col"></div></div></section>
+<section class="iv" id="about"><div class="w"><h2>Why choose Bonzer World?</h2><div class="grid" id="why"></div></div></section>
+<section><div class="w"><h2>Travel inspiration</h2><div class="grid" id="insp"></div></div></section>
+<section class="nv" style="text-align:center"><div class="w"><h2>Your Next Extraordinary Journey Starts Here.</h2><a class="btn" data-wa="Hi Bonzer World, please help me plan my trip.">Plan Your Trip</a></div></section>
+</main>
+<footer id="contact"><div class="w"><div class="logo"><img src="data:image/png;base64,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" alt="">BONZER WORLD</div><p>Bonzer Hospitality Private Limited, Mumbai<br>WhatsApp: +91 91377 15695<br><a href="https://bonzerworld.com">bonzerworld.com</a></p></div></footer>
+<a class="btn" id="fab" data-wa="Hi Bonzer World, I have a travel enquiry.">WhatsApp</a>
+<script>
+const WHATSAPP_NUMBER="919137715695";
+const $=s=>document.querySelector(s),U=id=>`https://images.unsplash.com/photo-${id}?w=700&q=70`;
+const wa=t=>`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t)}`;
+const pic=(id,a)=>`<img src="${U(id)}" alt="${a}" loading="lazy" onerror="this.remove()">`;
+const btn=(l,t)=>`<a class="btn" href="${wa(t)}" target="_blank" rel="noopener">${l}</a>`;
+/* destination, photo, amenities, hotels as name@locality */
+const D=[
+["Mumbai","1570168007204-dfb528c6958f","Pool · Spa · Fine dining","Taj Mahal Palace@Colaba|The Oberoi Mumbai@Nariman Point|The St. Regis Mumbai@Lower Parel|ITC Grand Central@Parel|JW Marriott Juhu@Juhu"],
+["Goa","1512343879784-a960bf40e7f2","Beach access · Pool · Spa","Taj Exotica Goa@Benaulim|The Leela Goa@Cavelossim|ITC Grand Goa@Arossim|W Goa@Vagator|Grand Hyatt Goa@Bambolim"],
+["Jaipur","1477587458883-47145ed94245","Heritage decor · Pool · Spa","Rambagh Palace@Bhawani Singh Road|The Oberoi Rajvilas@Goner Road|ITC Rajputana@Station Road|Fairmont Jaipur@Kukas|JW Marriott Jaipur@Ashok Marg"],
+["Udaipur","1599661046289-e31897846e41","Scenic views · Pool · Spa","Taj Lake Palace@Lake Pichola|The Oberoi Udaivilas@Haridasji Ki Magri|The Leela Palace Udaipur@Lake Pichola|Trident Udaipur@Haridasji Ki Magri|Aurika Udaipur@Kala Rohi"],
+["Delhi NCR","1587474260584-136574528ed5","Pool · Spa · Business centre","Taj Mahal New Delhi@Mansingh Road|The Leela Palace New Delhi@Chanakyapuri|ITC Maurya@Diplomatic Enclave|The Oberoi New Delhi@Dr Zakir Hussain Marg|The Oberoi Gurgaon@Udyog Vihar"],
+["Bengaluru","1596176530529-78163a4f7af2","Pool · Gym · Fine dining","Taj West End@Race Course Road|The Leela Palace Bengaluru@Old Airport Road|ITC Gardenia@Residency Road|The Oberoi Bengaluru@MG Road|JW Marriott Bengaluru@Vittal Mallya Road"],
+["Manali & Shimla","1626621341517-bbf3d9990a23","Mountain views · Dining","Wildflower Hall@Mashobra|The Oberoi Cecil@Chaura Maidan|Taj Theog Resort@Theog|Span Resort and Spa@Kullu–Manali Highway|The Himalayan@Hadimba Road"],
+["Kashmir","1566837945700-30057527ade0","Mountain views · Heating","The Lalit Grand Palace@Gupkar Road|Vivanta Dal View@Kralsangri|The Khyber Resort@Gulmarg|Radisson Collection Srinagar@Rajbagh|Welcomhotel Pine N Peak@Pahalgam"],
+["Kerala","1602216056096-3b40cc0c9944","Waterfront · Pool · Ayurveda","Kumarakom Lake Resort@Kumarakom|The Leela Kovalam@Kovalam|Taj Malabar Resort@Willingdon Island|Grand Hyatt Kochi@Bolgatty|The Zuri Kumarakom@Kumarakom"],
+["Rishikesh & Uttarakhand","1506905925346-21bda4d32df4","Nature views · Spa · Wellness","Ananda in the Himalayas@Narendra Nagar|Taj Rishikesh Resort@Singthali|The Westin Himalayas@Narendra Nagar|JW Marriott Walnut Grove@Mussoorie|Welcomhotel The Savoy@Mussoorie"]];
+/* EDIT PRICES HERE: 1st, 3rd, 5th hotel = 5000; 2nd, 4th = 15000 */
+const H=D.flatMap(([d,p,a,l])=>l.split("|").map((x,i)=>{const [n,loc]=x.split("@");return{n,loc,d,p,a,price:i%2?15000:5000}}));
+/* name|nights/days|photo|description */
+const P=s=>s.trim().split("\n").map(r=>{const [n,t,p,x]=r.split("|");return{n,t,p,x}});
+const dom=P(`
+Kashmir|5N/6D|1566837945700-30057527ade0|Dal Lake, Gulmarg meadows and Pahalgam valleys.
+Manali & Kasol|4N/5D|1626621341517-bbf3d9990a23|Pine forests, riverside cafés and snow views.
+Goa|3N/4D|1512343879784-a960bf40e7f2|Beaches, old churches and relaxed evenings.
+Kerala|5N/6D|1602216056096-3b40cc0c9944|Backwaters, tea hills and palm-lined coasts.
+Rajasthan|6N/7D|1477587458883-47145ed94245|Forts, palaces and desert colour.
+Leh-Ladakh|6N/7D|1581793745862-99fde7fa73d2|High passes, monasteries and Pangong Lake.
+Andaman & Nicobar|5N/6D|1507525428034-b723cf961d3e|Clear water, coral reefs and white sand.
+Sikkim & Darjeeling|5N/6D|1544735716-392fe2489ffa|Tea gardens and Himalayan sunrises.
+Coorg & Ooty|4N/5D|1441974231531-c6227db76b6e|Coffee estates and cool green hills.
+Rishikesh & Mussoorie|3N/4D|1506905925346-21bda4d32df4|The Ganga, then a quiet hill station.`);
+const intl=P(`
+Dubai & Abu Dhabi|4N/5D|1512453979798-5ea266f8880c|Skyline, desert safari and grand mosques.
+Maldives|3N/4D|1514282401047-d79a71a590e8|Water villas and turquoise lagoons.
+Thailand|4N/5D|1552465011-b4e21bf6e79a|Island days and lively Bangkok nights.
+Bali|5N/6D|1537996194471-e657df975ab4|Temples, rice terraces and beach clubs.
+Singapore & Malaysia|5N/6D|1525625293386-3f8f99389edd|Two modern cities with family attractions.
+Vietnam|5N/6D|1528127269322-539801943592|Halong Bay cruises and old towns.
+Bhutan|4N/5D|1553856622-d1b352e9a211|Cliffside monasteries and calm valleys.
+Turkey|6N/7D|1524231757912-21f4fe3a7200|Istanbul bazaars and Cappadocia skies.
+Paris & Switzerland|6N/7D|1502602898657-3e91760cbb34|City romance followed by Alpine scenery.
+Sri Lanka|5N/6D|1546708973-b339540b5162|Hill trains, wildlife and golden beaches.`);
+const card=(p,b,body)=>`<article class="card"><div class="ph">${pic(p,b[0])}<span class="badge">${b[1]}</span></div><div class="body">${body}</div></article>`;
+let dest="All",term="",type="hotels";
+function hotels(){const s=$("#sort").value,f=type=="hotels"?$("#f").value:"";
+let l=H.filter(h=>(dest=="All"||h.d==dest)&&(h.n+h.loc+h.d).toLowerCase().includes(term)&&(!f||h.price==f));
+if(s)l.sort((a,b)=>s=="az"?a.n.localeCompare(b.n):s*(a.price-b.price));
+$("#hg").innerHTML=l.map(h=>card(h.p,[h.n,"5★"],`<h3>${h.n}</h3><small>${h.loc}, ${h.d}</small><small>${h.a}</small><div class="price">₹${h.price.toLocaleString("en-IN")} <small>/ night</small></div>`+btn("Book Deal",`Hi Bonzer World, I want to book ${h.n}, ${h.loc} (${h.d}). Listed rate ₹${h.price}/night. Please share availability.`))).join("")||"<p>No hotels match. Try another destination or choose All.</p>"}
+function packs(){const f=type=="packages"?$("#f").value:"",t=type=="packages"?term:"";
+[["#dom",dom,"dom"],["#int",intl,"int"]].forEach(([id,l,k])=>{$(id).innerHTML=l.filter(p=>(!f||f==k)&&(p.n+p.x).toLowerCase().includes(t)).map(p=>card(p.p,[p.n,p.t],`<h3>${p.n}</h3><p>${p.x}</p><small>Hotel · Transfers · Sightseeing · Meals as per plan</small><div class="price">Price on request</div>`+btn("Get Quote",`Hi Bonzer World, please quote the ${p.n} package (${p.t}).`))).join("")||"<p>No packages in this view.</p>"})}
+function chips(id,list,on,cb){const e=$(id);e.innerHTML=list.map(x=>`<button class="chip${x==on?" on":""}">${x}</button>`).join("");e.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;[...e.children].forEach(c=>c.classList.toggle("on",c==b));cb(b.textContent)}}
+const names=["All",...D.map(x=>x[0])];
+const go=d=>{dest=d;term="";$("#q").value="";chips("#hc",names,d,go);hotels()};
+const O=[["5-Star Hotels","Corporate 5-star rates","Ask for our rates at luxury stays across India.",D[3][1]],["Domestic","India holiday quote","A custom plan for your dates and group.",D[8][1]],["International","International getaway","Tell us where, and we will build the itinerary.",intl[1].p]];
+function offers(c){$("#of").innerHTML=O.filter(o=>c=="All Offers"||o[0]==c).map(o=>card(o[3],[o[1],o[0]],`<h3>${o[1]}</h3><p>${o[2]}</p>`+btn("Claim Offer",`Hi Bonzer World, I am interested in: ${o[1]}.`))).join("")}
+chips("#ofc",["All Offers","5-Star Hotels","Domestic","International"],"All Offers",offers);offers("All Offers");
+function options(){$("#f").innerHTML=type=="hotels"?'<option value="">Any price</option><option value="5000">₹5,000</option><option value="15000">₹15,000</option>':'<option value="">All packages</option><option value="dom">Domestic</option><option value="int">International</option>';
+$("#places").innerHTML=(type=="hotels"?names.slice(1):[...dom,...intl].map(p=>p.n)).map(n=>`<option value="${n}">`).join("")}
+document.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>{type=b.dataset.type;document.querySelectorAll("[data-type]").forEach(x=>x.classList.toggle("on",x==b));$("#q").value="";options()});
+$("#search").onsubmit=e=>{e.preventDefault();term=$("#q").value.trim().toLowerCase();dest="All";chips("#hc",names,"All",go);hotels();packs();$(type=="hotels"?"#hotels":"#packages").scrollIntoView()};
+$("#sort").onchange=hotels;
+$("#tiles").innerHTML=[7,1,3,2,8].map(i=>`<button class="tile" data-d="${D[i][0]}">${pic(D[i][1],D[i][0])}<span>${D[i][0]}</span></button>`).join("");
+$("#tiles").onclick=e=>{const t=e.target.closest(".tile");if(t){go(t.dataset.d);$("#hotels").scrollIntoView()}};
+chips("#col",["Luxury Beach Resorts","Romantic Getaways","Mountain Retreats","Premium City Hotels","Family Holidays"],"",c=>{if(c=="Family Holidays"){$("#packages").scrollIntoView();return}go({"Luxury Beach Resorts":"Goa","Romantic Getaways":"Udaipur","Mountain Retreats":"Manali & Shimla","Premium City Hotels":"Mumbai"}[c]);$("#hotels").scrollIntoView()});
+$("#why").innerHTML=[["Corporate 5-star rates","Ask for negotiated rates on premium stays."],["Personalised assistance","Plans shaped around your dates and budget."],["Best price assistance","We help you compare options before booking."],["Dedicated WhatsApp support","Reach us directly for every enquiry."]].map(x=>`<div class="card body"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
+$("#insp").innerHTML=[dom[5],dom[3],intl[3]].map(p=>card(p.p,[p.n,"Inspiration"],`<h3>${p.n}</h3><p>${p.x}</p>`)).join("");
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+$("#menu").onclick=()=>$("#nav").classList.toggle("open");$("#nav").onclick=()=>$("#nav").classList.remove("open");
+options();go("All");packs();
+</script></body></html>
