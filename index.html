@@ -17,9 +17,7 @@
   --bg: #f7f7f4;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -284,31 +282,15 @@ footer {
     gap: 12px;
   }
 
-  .card {
-    padding: 27px 8px;
-  }
-
-  .card h3 {
-    font-size: 18px;
-  }
-
-  .selection-bar {
-    font-size: 13px;
-  }
+  .card { padding: 27px 8px; }
+  .card h3 { font-size: 18px; }
+  .selection-bar { font-size: 13px; }
 }
 
 @media(max-width:400px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .actions {
-    flex-direction: column;
-  }
-
-  .submit {
-    width: 100%;
-  }
+  .grid { grid-template-columns: 1fr; }
+  .actions { flex-direction: column; }
+  .submit { width: 100%; }
 }
 </style>
 </head>
@@ -346,7 +328,6 @@ footer {
     </div>
 
     <div class="actions">
-
       <button class="clear" id="clearBtn" type="button">
         CLEAR
       </button>
@@ -354,7 +335,6 @@ footer {
       <button class="submit" id="submitBtn" disabled type="button">
         SUBMIT VOTE
       </button>
-
     </div>
 
   </section>
@@ -401,9 +381,9 @@ footer {
 
 <script>
 
-// ==================================================
+// ==========================================
 // 1. SUPABASE CONNECTION
-// ==================================================
+// ==========================================
 
 const SUPABASE_URL =
   "https://ykwyhezsshmiwaepbodm.supabase.co";
@@ -416,18 +396,18 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_ANON_KEY
 );
 
-// ==================================================
+// ==========================================
 // 2. STATE
-// ==================================================
+// ==========================================
 
 let currentPoll = null;
 let options = [];
 let selectedOptionIds = [];
 let submitting = false;
 
-// ==================================================
+// ==========================================
 // 3. ELEMENTS
-// ==================================================
+// ==========================================
 
 const optionsContainer =
   document.getElementById("options");
@@ -459,34 +439,26 @@ const confirmBtn =
 const cancelBtn =
   document.getElementById("cancelBtn");
 
-// ==================================================
+// ==========================================
 // 4. MESSAGE HANDLING
-// ==================================================
+// ==========================================
 
 function showMessage(element, text, type) {
-
   element.className = "message " + type;
-
   element.textContent = text;
-
 }
 
 function hideMessage(element) {
-
   element.className = "message";
-
   element.textContent = "";
-
 }
 
-// ==================================================
+// ==========================================
 // 5. LOAD POLL
-// ==================================================
+// ==========================================
 
 async function loadBallot() {
-
   try {
-
     const { data: poll, error: pollError } =
       await supabaseClient
         .from("polls")
@@ -499,9 +471,7 @@ async function loadBallot() {
     if (pollError) throw pollError;
 
     if (!poll) {
-
       throw new Error("Voting is currently closed.");
-
     }
 
     currentPoll = poll;
@@ -518,19 +488,15 @@ async function loadBallot() {
     options = pollOptions || [];
 
     if (options.length !== 9) {
-
       throw new Error(
         "The voting options are incomplete. Please contact the administrator."
       );
-
     }
 
     renderOptions();
 
   } catch (error) {
-
     console.error("Ballot loading error:", error);
-
     optionsContainer.innerHTML = "";
 
     showMessage(
@@ -540,21 +506,17 @@ async function loadBallot() {
     );
 
     submitBtn.disabled = true;
-
   }
-
 }
 
-// ==================================================
+// ==========================================
 // 6. RENDER OPTIONS
-// ==================================================
+// ==========================================
 
 function renderOptions() {
-
   optionsContainer.innerHTML = "";
 
   options.forEach((option, index) => {
-
     const selected =
       selectedOptionIds.includes(option.id);
 
@@ -564,20 +526,15 @@ function renderOptions() {
       "card" + (selected ? " selected" : "");
 
     const number = document.createElement("div");
-
     number.className = "number";
-
     number.textContent =
       "OPTION " + String(index + 1).padStart(2, "0");
 
     const heading = document.createElement("h3");
-
     heading.textContent = option.option_name;
 
     const check = document.createElement("div");
-
     check.className = "check";
-
     check.textContent =
       selected ? "✓ SELECTED" : "SELECT";
 
@@ -588,92 +545,75 @@ function renderOptions() {
     });
 
     optionsContainer.appendChild(card);
-
   });
 
   updateSelection();
-
 }
 
-// ==================================================
+// ==========================================
 // 7. SELECT / DESELECT
-// ==================================================
+// ==========================================
 
 function toggleOption(id) {
-
   hideMessage(message);
 
   if (selectedOptionIds.includes(id)) {
-
     selectedOptionIds =
       selectedOptionIds.filter(item => item !== id);
 
   } else {
-
     if (selectedOptionIds.length >= 3) {
-
       showMessage(
         message,
         "You can select a maximum of 3 names.",
         "error"
       );
-
       return;
-
     }
 
     selectedOptionIds.push(id);
-
   }
 
   renderOptions();
-
 }
 
-// ==================================================
+// ==========================================
 // 8. COUNTER
-// ==================================================
+// ==========================================
 
 function updateSelection() {
-
   counter.textContent =
     selectedOptionIds.length + " / 3 Selected";
 
   submitBtn.disabled =
     selectedOptionIds.length < 1 ||
     selectedOptionIds.length > 3;
-
 }
 
-// ==================================================
+// ==========================================
 // 9. CLEAR
-// ==================================================
+// ==========================================
 
 clearBtn.addEventListener("click", () => {
-
   if (submitting) return;
 
   selectedOptionIds = [];
 
   hideMessage(message);
-
   renderOptions();
-
 });
 
-// ==================================================
+// ==========================================
 // 10. CONFIRMATION
-// ==================================================
+// ==========================================
 
 submitBtn.addEventListener("click", () => {
-
   if (
     selectedOptionIds.length < 1 ||
     selectedOptionIds.length > 3
   ) return;
 
   modalOptions.innerHTML = "";
-
   hideMessage(modalMessage);
 
   const selected = options.filter(option =>
@@ -681,41 +621,30 @@ submitBtn.addEventListener("click", () => {
   );
 
   selected.forEach(option => {
-
     const span = document.createElement("span");
-
     span.textContent = option.option_name;
-
     modalOptions.appendChild(span);
-
   });
 
   overlay.style.display = "flex";
-
 });
 
-// ==================================================
+// ==========================================
 // 11. CANCEL
-// ==================================================
+// ==========================================
 
 cancelBtn.addEventListener("click", () => {
-
   if (submitting) return;
-
   overlay.style.display = "none";
-
 });
 
-// ==================================================
+// ==========================================
 // 12. READ EDGE FUNCTION ERROR
-// ==================================================
+// ==========================================
 
 async function readFunctionError(error) {
-
   if (error.context) {
-
     try {
-
       const result = await error.context.clone().json();
 
       return result.error ||
@@ -723,19 +652,16 @@ async function readFunctionError(error) {
         "Voting request failed.";
 
     } catch (_) {}
-
   }
 
   return error.message || "Voting request failed.";
-
 }
 
-// ==================================================
-// 13. SUBMIT VOTE
-// ==================================================
+// ==========================================
+// 13. SUBMIT VOTE — UPDATED FUNCTION
+// ==========================================
 
 confirmBtn.addEventListener("click", async () => {
-
   if (submitting) return;
 
   if (
@@ -743,28 +669,24 @@ confirmBtn.addEventListener("click", async () => {
     selectedOptionIds.length < 1 ||
     selectedOptionIds.length > 3
   ) {
-
     showMessage(
       modalMessage,
       "Please select between 1 and 3 names.",
       "error"
     );
-
     return;
-
   }
 
   submitting = true;
-
   confirmBtn.disabled = true;
-
   confirmBtn.textContent = "SUBMITTING...";
 
   try {
 
+    // UPDATED: Calling super-worker Edge Function
     const { data, error } =
       await supabaseClient.functions.invoke(
-        "cast-vote",
+        "super-worker",
         {
           body: {
             poll_id: currentPoll.id,
@@ -774,22 +696,19 @@ confirmBtn.addEventListener("click", async () => {
       );
 
     if (error) {
+      console.error("Edge Function error:", error);
 
       const details = await readFunctionError(error);
-
       throw new Error(details);
-
     }
 
     if (!data || data.success !== true) {
-
       throw new Error(
         data?.error || "Your vote could not be recorded."
       );
-
     }
 
-    // Successful vote
+    // Vote successfully recorded
     overlay.style.display = "none";
 
     document.getElementById("ballot").style.display =
@@ -804,7 +723,6 @@ confirmBtn.addEventListener("click", async () => {
     });
 
   } catch (error) {
-
     console.error("Vote submission error:", error);
 
     showMessage(
@@ -814,20 +732,15 @@ confirmBtn.addEventListener("click", async () => {
     );
 
   } finally {
-
     submitting = false;
-
     confirmBtn.disabled = false;
-
     confirmBtn.textContent = "SUBMIT VOTE NOW";
-
   }
-
 });
 
-// ==================================================
+// ==========================================
 // 14. START
-// ==================================================
+// ==========================================
 
 loadBallot();
 
