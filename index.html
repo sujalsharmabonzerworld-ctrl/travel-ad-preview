@@ -1,1 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonzer World — Official Vote</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f7f7f3;color:#1a2b25;font-family:Arial,Helvetica,sans-serif}
+header{background:#fff;border-bottom:1px solid #eee;padding:34px 7%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px}
+.tag{font-size:14px;letter-spacing:1px}
+.hero{text-align:center;padding:80px 20px 100px}
+.eyebrow{color:#a88752;font-size:14px;font-weight:700;letter-spacing:4px}
+h1{font:400 clamp(36px,5vw,64px) Georgia,serif;margin:30px 0}
+.hero p{color:#777;font-size:20px;line-height:1.8}
+main{max-width:1372px;margin:auto;padding:0 24px 60px}
+.bar{background:#fff;border:1px solid #e8e8e4;border-radius:14px;padding:26px;display:flex;justify-content:space-between;gap:12px;font-size:20px;font-weight:700;color:#1B2E5D}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+.card{background:#fff;border:2px solid #e8e8e4;border-radius:14px;padding:46px 14px;text-align:center;cursor:pointer;font-family:inherit;color:inherit;transition:.2s}
+.card:hover:not(:disabled){transform:translateY(-3px)}
+.card.on{border-color:#1B2E5D;background:#f0f3fb}
+.card:disabled{cursor:default;opacity:.6}
+.card small{display:block;color:#a88752;font-size:14px;letter-spacing:2px}
+.card strong{display:block;font:700 28px Georgia,serif;margin:22px 0}
+.card span{color:#1B2E5D;font-size:14px;font-weight:700;letter-spacing:1px}
+.actions{display:flex;justify-content:center;align-items:center;gap:56px;margin-top:48px}
+.actions button{border:0;cursor:pointer;font-weight:700;letter-spacing:1px}
+#clear{background:none;color:#777}
+#submit{background:#1a2b25;color:#fff;border-radius:40px;padding:23px 108px}
+.actions button:disabled{opacity:.45;cursor:not-allowed}
+#msg{display:none;margin-top:32px;padding:22px;border-radius:14px;text-align:center;font-weight:700;background:#1B2E5D;color:#fff}
+@media(max-width:800px){
+ header{padding:22px 20px}.logo{font-size:20px}.tag{font-size:11px}
+ .hero{padding:44px 20px}.hero p{font-size:16px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .card{padding:28px 8px}.card strong{font-size:20px}
+ .bar{padding:18px;font-size:15px}
+ .actions{gap:24px}#submit{padding:19px 48px}
+}
+</style>
+</head>
+<body>
+<header><div class="logo">BONZER WORLD</div><div class="tag">OFFICIAL VOTE</div></header>
+<section class="hero">
+  <div class="eyebrow">OFFICIAL COMMUNITY POLL</div>
+  <h1>Your Vote. Your Choice.</h1>
+  <p>Select your favourite names and make your choice count.<br>One submission per IP address.</p>
+</section>
+<main>
+  <div class="bar"><span>Select 1 to 3 Names</span><span id="count">0 / 3 Selected</span></div>
+  <div id="msg" role="status"></div>
+  <div class="grid" id="grid"></div>
+  <div class="actions">
+    <button id="clear">CLEAR</button>
+    <button id="submit" disabled>SUBMIT VOTE</button>
+  </div>
+</main>
+<script>
+const API = "https://ykwyhezsshmiwaepbodm.supabase.co/functions/v1/super-worker";
+const $ = id => document.getElementById(id);
+const picked = new Set();
+let locked = false, busy = false;
 
+function show(text){ $("msg").textContent = text; $("msg").style.display = "block"; }
+
+function refresh(){
+  $("count").textContent = picked.size + " / 3 Selected";
+  document.querySelectorAll(".card").forEach(card => {
+    const on = picked.has(+card.dataset.id);
+    card.classList.toggle("on", on);
+    card.setAttribute("aria-pressed", on);
+    card.disabled = locked;
+    card.querySelector("span").textContent = on ? "✓ SELECTED" : "SELECT";
+  });
+  $("submit").disabled = locked || busy || !picked.size;
+  $("clear").disabled = locked || busy;
+}
+
+function lock(text){ locked = true; show(text); refresh(); $("msg").scrollIntoView({block:"center"}); }
+
+async function load(){
+  try{
+    const res = await fetch(API);
+    if(!res.ok) throw 0;
+    const data = await res.json();
+    data.options.forEach(o => {
+      const b = document.createElement("button");
+      b.className = "card";
+      b.dataset.id = o.id;
+      b.innerHTML = "<small></small><strong></strong><span></span>";
+      b.querySelector("small").textContent = "OPTION " + String(o.id).padStart(2,"0");
+      b.querySelector("strong").textContent = o.name;
+      b.onclick = () => {
+        if(picked.has(o.id)) picked.delete(o.id);
+        else if(picked.size < 3) picked.add(o.id);
+        else return alert("You can select maximum 3 names.");
+        refresh();
+      };
+      $("grid").appendChild(b);
+    });
+    if(data.voted) lock("Your vote is already submitted.");
+    else refresh();
+  }catch(e){
+    show("Unable to load the poll. Please refresh.");
+  }
+}
+
+$("clear").onclick = () => { picked.clear(); refresh(); };
+
+$("submit").onclick = async () => {
+  busy = true; refresh();
+  try{
+    const res = await fetch(API, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({choices: [...picked]})
+    });
+    if(res.ok) lock("Thank you! Your vote has been submitted.");
+    else if(res.status === 409) lock("Your vote is already submitted.");
+    else show("Vote not submitted. Please try again.");
+  }catch(e){
+    show("Network error. Please try again.");
+  }
+  busy = false; refresh();
+};
+load();
+</script>
+</body>
+</html>
