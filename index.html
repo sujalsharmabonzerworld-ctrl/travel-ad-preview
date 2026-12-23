@@ -11,28 +11,29 @@
 
 <style>
 :root {
+  --green: #192c25;
   --blue: #1B2E5D;
-  --green: #192C25;
   --gold: #AA8954;
-  --bg: #F7F7F4;
-  --white: #FFFFFF;
+  --bg: #f7f7f4;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
+  font-family: Arial, sans-serif;
   background: var(--bg);
   color: var(--green);
-  font-family: Arial, sans-serif;
 }
 
 header {
+  background: white;
   padding: 22px 7%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  background: white;
+  align-items: center;
   border-bottom: 1px solid #eee;
 }
 
@@ -43,25 +44,25 @@ header {
 }
 
 .nav {
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 1px;
 }
 
 .hero {
   text-align: center;
-  padding: 65px 20px 35px;
+  padding: 65px 20px 45px;
 }
 
 .eyebrow {
-  color: var(--gold);
   font-size: 12px;
-  font-weight: bold;
   letter-spacing: 3px;
+  color: var(--gold);
+  font-weight: bold;
 }
 
 h1 {
   font-family: Georgia, serif;
-  font-size: clamp(34px, 5vw, 55px);
+  font-size: clamp(35px, 5vw, 55px);
   font-weight: normal;
   margin: 18px 0;
 }
@@ -72,26 +73,26 @@ h1 {
 }
 
 .container {
-  max-width: 1050px;
+  max-width: 1100px;
   margin: auto;
   padding: 20px;
 }
 
 .selection-bar {
+  background: white;
+  border: 1px solid #e8e8e4;
+  border-radius: 12px;
+  padding: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: white;
-  padding: 20px;
-  border: 1px solid #e8e8e4;
-  border-radius: 12px;
-  margin-bottom: 25px;
   gap: 10px;
+  margin-bottom: 25px;
 }
 
 .counter {
-  font-weight: bold;
   color: var(--blue);
+  font-weight: bold;
   white-space: nowrap;
 }
 
@@ -104,11 +105,12 @@ h1 {
 .card {
   background: white;
   border: 1px solid #e6e6e1;
-  padding: 35px 15px;
-  text-align: center;
   border-radius: 12px;
+  padding: 38px 15px;
+  text-align: center;
   cursor: pointer;
   transition: .2s;
+  user-select: none;
 }
 
 .card:hover {
@@ -118,12 +120,12 @@ h1 {
 
 .card.selected {
   border: 2px solid var(--blue);
-  background: #F0F3FA;
+  background: #f0f3fa;
 }
 
 .number {
-  font-size: 11px;
   color: var(--gold);
+  font-size: 11px;
   letter-spacing: 2px;
   margin-bottom: 15px;
 }
@@ -135,23 +137,26 @@ h1 {
 }
 
 .check {
-  margin-top: 16px;
-  font-size: 12px;
+  margin-top: 17px;
   color: var(--blue);
+  font-size: 12px;
   font-weight: bold;
 }
 
 .actions {
-  text-align: center;
-  margin: 35px 0 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 38px 0 65px;
 }
 
 button {
-  border: none;
   cursor: pointer;
-  font-weight: bold;
+  border: none;
   border-radius: 40px;
-  padding: 16px 35px;
+  padding: 17px 30px;
+  font-weight: bold;
   font-size: 13px;
 }
 
@@ -169,16 +174,15 @@ button {
 .clear {
   background: transparent;
   color: #777;
-  margin-right: 10px;
 }
 
 .message {
   display: none;
-  padding: 15px;
-  margin: 20px 0;
   border-radius: 9px;
+  padding: 15px;
   text-align: center;
   line-height: 1.5;
+  margin: 20px 0;
   overflow-wrap: anywhere;
 }
 
@@ -197,36 +201,36 @@ button {
 }
 
 .loading {
-  padding: 50px 10px;
-  text-align: center;
-  color: #777;
   grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px;
+  color: #777;
 }
 
 .overlay {
+  display: none;
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,.48);
-  display: none;
-  align-items: center;
+  z-index: 100;
   justify-content: center;
+  align-items: center;
   padding: 20px;
-  z-index: 10;
 }
 
 .modal {
-  background: white;
-  padding: 38px 25px;
-  border-radius: 18px;
   width: 100%;
-  max-width: 490px;
+  max-width: 510px;
+  background: white;
+  border-radius: 18px;
+  padding: 38px 25px;
   text-align: center;
 }
 
 .modal h2 {
   font-family: Georgia, serif;
-  font-size: 30px;
   font-weight: normal;
+  font-size: 30px;
 }
 
 .modal p {
@@ -235,13 +239,13 @@ button {
 }
 
 .modal-options {
-  margin: 20px 0;
+  margin: 22px 0;
 }
 
 .modal-options span {
   display: inline-block;
-  background: #f1f1ed;
   padding: 10px 14px;
+  background: #f1f1ed;
   border-radius: 30px;
   margin: 4px;
   font-size: 13px;
@@ -249,20 +253,21 @@ button {
 
 .cancel {
   background: transparent;
-  color: #777;
   display: block;
   margin: 12px auto 0;
+  color: #777;
 }
 
 .thankyou {
   display: none;
   text-align: center;
-  padding: 80px 20px;
+  padding: 90px 20px;
 }
 
 .thankyou h2 {
   font-family: Georgia, serif;
-  font-size: 38px;
+  font-weight: normal;
+  font-size: 40px;
 }
 
 footer {
@@ -280,17 +285,29 @@ footer {
   }
 
   .card {
-    padding: 25px 8px;
+    padding: 27px 8px;
   }
 
   .card h3 {
     font-size: 18px;
+  }
+
+  .selection-bar {
+    font-size: 13px;
   }
 }
 
 @media(max-width:400px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .submit {
+    width: 100%;
   }
 }
 </style>
@@ -305,9 +322,7 @@ footer {
 
 <section class="hero">
   <div class="eyebrow">OFFICIAL COMMUNITY POLL</div>
-
   <h1>Your Vote. Your Choice.</h1>
-
   <p>
     Select your favourite names and make your choice count.
     <br>
@@ -317,7 +332,7 @@ footer {
 
 <main class="container">
 
-  <div id="ballot">
+  <section id="ballot">
 
     <div class="selection-bar">
       <strong>Select 1 to 3 Names</strong>
@@ -326,7 +341,7 @@ footer {
 
     <div id="message" class="message"></div>
 
-    <div id="options" class="grid">
+    <div class="grid" id="options">
       <div class="loading">Loading official ballot...</div>
     </div>
 
@@ -342,7 +357,7 @@ footer {
 
     </div>
 
-  </div>
+  </section>
 
   <section class="thankyou" id="thankyou">
     <div class="eyebrow">BONZER WORLD</div>
@@ -366,7 +381,7 @@ footer {
 
     <div class="modal-options" id="modalOptions"></div>
 
-    <div id="modalMessage" class="message"></div>
+    <div class="message" id="modalMessage"></div>
 
     <button class="submit" id="confirmBtn" type="button">
       SUBMIT VOTE NOW
@@ -386,9 +401,9 @@ footer {
 
 <script>
 
-// ==========================================
+// ==================================================
 // 1. SUPABASE CONNECTION
-// ==========================================
+// ==================================================
 
 const SUPABASE_URL =
   "https://ykwyhezsshmiwaepbodm.supabase.co";
@@ -401,18 +416,18 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_ANON_KEY
 );
 
-// ==========================================
-// 2. APPLICATION STATE
-// ==========================================
+// ==================================================
+// 2. STATE
+// ==================================================
 
 let currentPoll = null;
 let options = [];
 let selectedOptionIds = [];
 let submitting = false;
 
-// ==========================================
-// 3. HTML ELEMENTS
-// ==========================================
+// ==================================================
+// 3. ELEMENTS
+// ==================================================
 
 const optionsContainer =
   document.getElementById("options");
@@ -420,14 +435,14 @@ const optionsContainer =
 const counter =
   document.getElementById("counter");
 
+const message =
+  document.getElementById("message");
+
 const submitBtn =
   document.getElementById("submitBtn");
 
 const clearBtn =
   document.getElementById("clearBtn");
-
-const message =
-  document.getElementById("message");
 
 const overlay =
   document.getElementById("overlay");
@@ -444,23 +459,29 @@ const confirmBtn =
 const cancelBtn =
   document.getElementById("cancelBtn");
 
-// ==========================================
-// 4. MESSAGE FUNCTIONS
-// ==========================================
+// ==================================================
+// 4. MESSAGE HANDLING
+// ==================================================
 
 function showMessage(element, text, type) {
+
   element.className = "message " + type;
+
   element.textContent = text;
+
 }
 
 function hideMessage(element) {
+
   element.className = "message";
+
   element.textContent = "";
+
 }
 
-// ==========================================
-// 5. LOAD OFFICIAL POLL
-// ==========================================
+// ==================================================
+// 5. LOAD POLL
+// ==================================================
 
 async function loadBallot() {
 
@@ -479,18 +500,8 @@ async function loadBallot() {
 
     if (!poll) {
 
-      optionsContainer.innerHTML = "";
+      throw new Error("Voting is currently closed.");
 
-      showMessage(
-        message,
-        "Voting is currently closed. Thank you for your interest.",
-        "error"
-      );
-
-      submitBtn.disabled = true;
-      clearBtn.disabled = true;
-
-      return;
     }
 
     currentPoll = poll;
@@ -506,8 +517,12 @@ async function loadBallot() {
 
     options = pollOptions || [];
 
-    if (options.length === 0) {
-      throw new Error("No voting options found.");
+    if (options.length !== 9) {
+
+      throw new Error(
+        "The voting options are incomplete. Please contact the administrator."
+      );
+
     }
 
     renderOptions();
@@ -520,8 +535,7 @@ async function loadBallot() {
 
     showMessage(
       message,
-      "Unable to load ballot. " +
-      (error.message || "Please refresh and try again."),
+      error.message || "Unable to load voting options.",
       "error"
     );
 
@@ -531,9 +545,9 @@ async function loadBallot() {
 
 }
 
-// ==========================================
-// 6. RENDER VOTING CARDS
-// ==========================================
+// ==================================================
+// 6. RENDER OPTIONS
+// ==================================================
 
 function renderOptions() {
 
@@ -541,13 +555,13 @@ function renderOptions() {
 
   options.forEach((option, index) => {
 
-    const isSelected =
+    const selected =
       selectedOptionIds.includes(option.id);
 
     const card = document.createElement("div");
 
-    card.className = "card" +
-      (isSelected ? " selected" : "");
+    card.className =
+      "card" + (selected ? " selected" : "");
 
     const number = document.createElement("div");
 
@@ -565,7 +579,7 @@ function renderOptions() {
     check.className = "check";
 
     check.textContent =
-      isSelected ? "✓ SELECTED" : "SELECT";
+      selected ? "✓ SELECTED" : "SELECT";
 
     card.append(number, heading, check);
 
@@ -581,9 +595,9 @@ function renderOptions() {
 
 }
 
-// ==========================================
-// 7. SELECT / DESELECT OPTIONS
-// ==========================================
+// ==================================================
+// 7. SELECT / DESELECT
+// ==================================================
 
 function toggleOption(id) {
 
@@ -605,6 +619,7 @@ function toggleOption(id) {
       );
 
       return;
+
     }
 
     selectedOptionIds.push(id);
@@ -615,9 +630,9 @@ function toggleOption(id) {
 
 }
 
-// ==========================================
-// 8. UPDATE COUNTER
-// ==========================================
+// ==================================================
+// 8. COUNTER
+// ==================================================
 
 function updateSelection() {
 
@@ -630,9 +645,9 @@ function updateSelection() {
 
 }
 
-// ==========================================
-// 9. CLEAR SELECTION
-// ==========================================
+// ==================================================
+// 9. CLEAR
+// ==================================================
 
 clearBtn.addEventListener("click", () => {
 
@@ -646,31 +661,24 @@ clearBtn.addEventListener("click", () => {
 
 });
 
-// ==========================================
-// 10. OPEN CONFIRMATION MODAL
-// ==========================================
+// ==================================================
+// 10. CONFIRMATION
+// ==================================================
 
 submitBtn.addEventListener("click", () => {
 
   if (
     selectedOptionIds.length < 1 ||
     selectedOptionIds.length > 3
-  ) {
+  ) return;
 
-    showMessage(
-      message,
-      "Please select minimum 1 and maximum 3 names.",
-      "error"
-    );
+  modalOptions.innerHTML = "";
 
-    return;
-  }
+  hideMessage(modalMessage);
 
   const selected = options.filter(option =>
     selectedOptionIds.includes(option.id)
   );
-
-  modalOptions.innerHTML = "";
 
   selected.forEach(option => {
 
@@ -682,15 +690,13 @@ submitBtn.addEventListener("click", () => {
 
   });
 
-  hideMessage(modalMessage);
-
   overlay.style.display = "flex";
 
 });
 
-// ==========================================
-// 11. CANCEL MODAL
-// ==========================================
+// ==================================================
+// 11. CANCEL
+// ==================================================
 
 cancelBtn.addEventListener("click", () => {
 
@@ -700,9 +706,33 @@ cancelBtn.addEventListener("click", () => {
 
 });
 
-// ==========================================
-// 12. FINAL VOTE SUBMISSION
-// ==========================================
+// ==================================================
+// 12. READ EDGE FUNCTION ERROR
+// ==================================================
+
+async function readFunctionError(error) {
+
+  if (error.context) {
+
+    try {
+
+      const result = await error.context.clone().json();
+
+      return result.error ||
+        result.message ||
+        "Voting request failed.";
+
+    } catch (_) {}
+
+  }
+
+  return error.message || "Voting request failed.";
+
+}
+
+// ==================================================
+// 13. SUBMIT VOTE
+// ==================================================
 
 confirmBtn.addEventListener("click", async () => {
 
@@ -721,11 +751,13 @@ confirmBtn.addEventListener("click", async () => {
     );
 
     return;
+
   }
 
   submitting = true;
 
   confirmBtn.disabled = true;
+
   confirmBtn.textContent = "SUBMITTING...";
 
   try {
@@ -743,27 +775,21 @@ confirmBtn.addEventListener("click", async () => {
 
     if (error) {
 
-      console.error("Edge Function error:", error);
+      const details = await readFunctionError(error);
 
-      throw new Error(
-        "Voting server connection failed. Please try again."
-      );
+      throw new Error(details);
 
     }
 
     if (!data || data.success !== true) {
 
-      showMessage(
-        modalMessage,
-        data?.error || "Unable to record your vote.",
-        "error"
+      throw new Error(
+        data?.error || "Your vote could not be recorded."
       );
-
-      return;
 
     }
 
-    // SUCCESS
+    // Successful vote
     overlay.style.display = "none";
 
     document.getElementById("ballot").style.display =
@@ -779,11 +805,11 @@ confirmBtn.addEventListener("click", async () => {
 
   } catch (error) {
 
-    console.error("Vote error:", error);
+    console.error("Vote submission error:", error);
 
     showMessage(
       modalMessage,
-      error.message || "Something went wrong. Please try again.",
+      error.message || "Something went wrong.",
       "error"
     );
 
@@ -799,9 +825,9 @@ confirmBtn.addEventListener("click", async () => {
 
 });
 
-// ==========================================
-// 13. START
-// ==========================================
+// ==================================================
+// 14. START
+// ==================================================
 
 loadBallot();
 
