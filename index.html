@@ -1,490 +1,1751 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10100f">
-<title>FEELSIX — Feel the Six Senses</title>
-<meta name="description" content="Discover intimate live music, curated social gatherings and unforgettable experiences with FEELSIX.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BONZER WORLD — Official Voting Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f3f1ec;
+      --ink: #161614;
+      --ink-soft: #5a5852;
+      --ink-muted: #8a867e;
+      --border: #e5e1d8;
+      --accent: #1c2d27;      /* Deep Forest Emerald */
+      --accent-hover: #14221d;
+      --gold: #a68246;        /* Muted Champagne Gold */
+      --gold-soft: #f5efe3;
+      --danger: #a12b2b;
+      --danger-bg: #fcf1f1;
+      --success: #1f5c3a;
+      --success-bg: #eef7f1;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 10px rgba(22, 22, 20, 0.04);
+      --shadow-md: 0 12px 32px rgba(22, 22, 20, 0.07);
+      --transition: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-<style>
-:root {
-  --bg:#10100f;
-  --surface:#191917;
-  --cream:#eee9df;
-  --muted:#a5a095;
-  --accent:#c9a879;
-  --line:rgba(238,233,223,.15);
-  --serif:"Playfair Display",Georgia,serif;
-  --sans:"DM Sans",Arial,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--cream);font-family:var(--sans);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer}
-img{display:block;width:100%;height:100%;object-fit:cover}
-::selection{background:var(--accent);color:#111}
-.container{width:min(1240px,90%);margin:auto}
-.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700}
-.serif{font-family:var(--serif);font-weight:500}
-header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:absolute;top:0;left:0;width:100%;z-index:10;padding:0 5%}
-.logo{font-size:24px;letter-spacing:5px;font-weight:800}
-.logo span{color:var(--accent)}
-.nav{display:flex;align-items:center;gap:32px}
-.nav a{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#d5d0c6;transition:.25s}
-.nav a:hover{color:var(--accent)}
-.nav-cta{border:1px solid var(--accent);padding:13px 18px;color:var(--accent)!important}
-.menu-btn{display:none;background:none;border:0;color:var(--cream);font-size:25px}
-.hero{min-height:780px;height:100svh;max-height:1050px;position:relative;display:flex;align-items:center;overflow:hidden;background:#171512}
-.hero-photo{position:absolute;inset:0;background:
-linear-gradient(90deg,rgba(10,10,9,.92) 0%,rgba(10,10,9,.62) 48%,rgba(10,10,9,.18) 100%),
-linear-gradient(0deg,rgba(10,10,9,.65),transparent 50%),
-url("https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=2200&q=85") center/cover}
-.hero-content{position:relative;z-index:1;padding-top:75px;width:min(1240px,90%);margin:auto}
-.hero-kicker{display:flex;align-items:center;gap:13px;margin-bottom:30px}
-.hero-kicker:before{content:"";width:38px;height:1px;background:var(--accent)}
-.hero h1{font-size:clamp(55px,9vw,126px);line-height:.94;letter-spacing:-5px;text-transform:uppercase;max-width:950px;font-weight:600}
-.hero h1 em{font-family:var(--serif);font-weight:500;text-transform:none;color:var(--accent);letter-spacing:-3px}
-.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:45px;max-width:850px}
-.hero-bottom p{max-width:390px;color:#d0cbc2;font-size:14px;line-height:1.8}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:17px 23px;background:var(--accent);color:#171512;border:1px solid var(--accent);font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;transition:.25s}
-.btn:hover{background:transparent;color:var(--accent)}
-.btn-outline{background:transparent;color:var(--cream);border-color:var(--line)}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
-.hero-index{position:absolute;right:5%;bottom:45px;font-size:10px;letter-spacing:2px;color:#c5bfb4}
-.scroll-line{position:absolute;left:5%;bottom:45px;color:#c5bfb4;font-size:9px;letter-spacing:2px;text-transform:uppercase}
-section{padding:115px 0}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
-.section-head h2{font-size:clamp(40px,6vw,76px);line-height:1.03;letter-spacing:-2px;margin-top:15px}
-.section-head h2 em{color:var(--accent)}
-.section-note{font-size:12px;line-height:1.8;color:var(--muted);max-width:260px}
-.events-section{background:#e9e3d8;color:#181715}
-.events-section .eyebrow{color:#8e6e46}
-.events-section .section-note{color:#6d685f}
-.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.event-card{background:#f5f0e8;overflow:hidden;cursor:pointer;transition:transform .3s}
-.event-card:hover{transform:translateY(-7px)}
-.event-image{height:330px;position:relative;overflow:hidden;background:#292723}
-.event-image img{transition:transform .6s}
-.event-card:hover .event-image img{transform:scale(1.05)}
-.event-tag{position:absolute;top:17px;left:17px;background:#e9e3d8;color:#171512;padding:9px 12px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
-.event-info{padding:23px}
-.event-meta{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#8e6e46}
-.event-info h3{font-family:var(--serif);font-size:29px;font-weight:500;margin:12px 0 10px}
-.event-info p{font-size:12px;line-height:1.7;color:#716b62;min-height:40px}
-.event-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #d8d0c4;margin-top:20px;padding-top:17px}
-.event-price{font-size:12px;font-weight:700}
-.event-link{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#8e6e46}
-.manifesto{position:relative;text-align:center;padding:150px 0;background:linear-gradient(rgba(16,16,15,.82),rgba(16,16,15,.88)),url("https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=2000&q=85") center/cover fixed}
-.manifesto h2{font-size:clamp(42px,7vw,88px);line-height:1.08;margin:25px auto;max-width:1000px}
-.manifesto h2 em{color:var(--accent)}
-.manifesto p{max-width:560px;margin:25px auto 0;color:#c6c0b6;font-size:14px;line-height:2}
-.senses-section{background:#171715}
-.senses-intro{max-width:590px;color:var(--muted);font-size:14px;line-height:1.9;margin-top:20px}
-.senses-list{margin-top:65px;border-top:1px solid var(--line)}
-.sense-row{display:grid;grid-template-columns:80px 1fr 1.2fr 40px;gap:20px;align-items:center;padding:25px 0;border-bottom:1px solid var(--line)}
-.sense-number{color:var(--accent);font-size:11px;letter-spacing:2px}
-.sense-row h3{font-family:var(--serif);font-size:clamp(25px,3vw,38px);font-weight:500}
-.sense-row p{font-size:12px;color:var(--muted);line-height:1.7}
-.sense-symbol{font-size:22px;text-align:right;color:var(--accent)}
-.social-section{background:#d9cbbb;color:#171512}
-.social-section .eyebrow{color:#80613d}
-.social-layout{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.social-layout h2{font-size:clamp(45px,6vw,78px);line-height:1.02;margin:20px 0}
-.social-layout h2 em{font-family:var(--serif);color:#80613d}
-.social-layout p{font-size:14px;line-height:1.9;color:#5d574e;max-width:450px}
-.social-photo{height:530px;position:relative}
-.social-photo img{object-position:center}
-.social-stamp{position:absolute;bottom:25px;left:-25px;background:var(--bg);color:var(--cream);padding:22px 25px;font-family:var(--serif);font-size:22px}
-.booking-strip{padding:80px 0;text-align:center;background:#171715}
-.booking-strip h2{font-size:clamp(38px,6vw,70px);margin:18px 0}
-.booking-strip h2 em{color:var(--accent)}
-.booking-strip p{color:var(--muted);font-size:13px;margin:0 auto 28px;line-height:1.8}
-footer{padding:60px 0 25px;border-top:1px solid var(--line)}
-.footer-top{display:flex;justify-content:space-between;gap:30px;align-items:start;padding-bottom:45px}
-.footer-brand p{font-size:12px;color:var(--muted);margin-top:15px;max-width:260px;line-height:1.8}
-.footer-links{display:flex;gap:35px;flex-wrap:wrap}
-.footer-links a{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#c4beb4}
-.footer-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;color:#77736b;font-size:10px;letter-spacing:1px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:30;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
-.modal.show{display:flex}
-.modal-box{background:#eee9df;color:#171512;width:min(570px,100%);padding:35px;position:relative;max-height:90vh;overflow-y:auto}
-.modal-close{position:absolute;right:18px;top:15px;border:0;background:none;font-size:25px;color:#171512}
-.modal-box h2{font-family:var(--serif);font-size:38px;font-weight:500;margin:12px 0}
-.modal-description{font-size:13px;line-height:1.8;color:#625d55;margin-bottom:22px}
-.modal-detail{font-size:11px;color:#625d55;margin:8px 0}
-.form-label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin:18px 0 8px}
-select,.modal-input{width:100%;padding:14px;border:1px solid #c9c0b3;background:#f8f5ef;color:#171512;font:inherit;font-size:13px}
-.modal-submit{width:100%;margin-top:22px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eee9df;color:#171512;padding:14px 20px;font-size:12px;z-index:50;display:none}
-@media(max-width:800px){
- header{height:70px}.nav{display:none;position:absolute;top:70px;left:0;width:100%;background:#151513;padding:25px;flex-direction:column;align-items:flex-start;gap:22px}.nav.open{display:flex}.menu-btn{display:block}
- .hero{min-height:720px}.hero h1{letter-spacing:-2px}.hero-bottom{align-items:flex-start;flex-direction:column}.hero-index{display:none}
- section{padding:85px 0}.section-head{align-items:flex-start;flex-direction:column}.events-grid{grid-template-columns:1fr 1fr}.event-image{height:270px}
- .social-layout{grid-template-columns:1fr;gap:35px}.social-photo{height:400px}.social-stamp{left:10px}
- .sense-row{grid-template-columns:40px 1fr 30px;gap:12px}.sense-row p{grid-column:2}.sense-symbol{grid-column:3;grid-row:1}
- .footer-top{flex-direction:column}.footer-links{gap:20px}
-}
-@media(max-width:520px){
- .container{width:88%}.hero{min-height:680px}.hero-content{padding-top:60px}.hero h1{font-size:clamp(49px,15vw,75px)}
- .hero-bottom p{font-size:13px}.events-grid{grid-template-columns:1fr}.event-image{height:320px}
- .section-head h2{font-size:45px}.manifesto{padding:110px 0;background-attachment:scroll}
- .social-photo{height:330px}.footer-bottom{gap:15px;flex-direction:column}
- .modal-box{padding:27px 22px}.modal-box h2{font-size:32px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-</style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-wordmark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==================== HEADER ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.45rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      padding: 9px 18px;
+      background: var(--accent);
+      color: #fff !important;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px 24px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    /* ==================== MAIN ==================== */
+    main {
+      flex: 1;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      padding: 110px 0 88px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6.2vw, 5.1rem);
+      line-height: 1.04;
+      color: var(--ink);
+      max-width: 820px;
+      margin: 0 auto 24px;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 1.8vw, 1.16rem);
+      color: var(--ink-soft);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      font-weight: 400;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 34px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 6px 20px rgba(28, 45, 39, 0.16);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(28, 45, 39, 0.22);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: var(--surface-muted);
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #f0cfcf;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background var(--transition);
+    }
+
+    .btn-danger:hover {
+      background: #f8e3e3;
+    }
+
+    /* ==================== VOTING SECTION ==================== */
+    .voting-section {
+      padding: 40px 0 110px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .vote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 42px 30px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+    }
+
+    .vote-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+
+    .option-index {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .option-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .option-desc {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      margin-bottom: 34px;
+      flex: 1;
+    }
+
+    .vote-card .btn-vote {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+    }
+
+    .vote-card:hover .btn-vote,
+    .vote-card .btn-vote:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ==================== STATE CARDS ==================== */
+    .state-card {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 56px 36px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .state-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+    }
+
+    .state-icon.success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .state-icon.muted {
+      background: var(--surface-muted);
+      color: var(--ink-soft);
+    }
+
+    .state-card h2 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .state-card p {
+      color: var(--ink-soft);
+      margin-bottom: 30px;
+    }
+
+    /* ==================== MODAL (OTP & CONFIRMATION) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 20, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 200ms ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 36px 32px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+      position: relative;
+      animation: slideUp 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--ink-soft);
+      font-size: 1.2rem;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .modal-step-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .modal h3 {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .modal p.modal-sub {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+    }
+
+    .selected-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: var(--bg);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(28, 45, 39, 0.1);
+      background: #fff;
+    }
+
+    .field input.otp-input {
+      letter-spacing: 0.35em;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .alert.show { display: block; }
+    .alert.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #f0cfcf; }
+    .alert.success { background: var(--success-bg); color: var(--success); border: 1px solid #c9e6d3; }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-btn {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 6px;
+    }
+
+    .link-btn:hover { color: var(--ink); }
+
+    /* ==================== ADMIN DASHBOARD ==================== */
+    .admin-wrap {
+      padding: 56px 0 96px;
+    }
+
+    .admin-login-box {
+      max-width: 440px;
+      margin: 40px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .admin-login-box h2 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .admin-login-box p {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    .admin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-topbar h2 {
+      font-size: 2.2rem;
+    }
+
+    .admin-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .status-badge.active { background: var(--success-bg); color: var(--success); }
+    .status-badge.closed { background: var(--danger-bg); color: var(--danger); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .kpi-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .panel h3 {
+      font-size: 1.55rem;
+      margin-bottom: 20px;
+    }
+
+    .bar-row {
+      margin-bottom: 20px;
+    }
+
+    .bar-row:last-child { margin-bottom: 0; }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .bar-meta span.stats {
+      color: var(--ink-soft);
+      font-weight: 500;
+      font-size: 0.86rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-fill.gold { background: var(--gold); }
+    .bar-fill.slate { background: #5a6b65; }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      background: var(--surface-muted);
+    }
+
+    /* ==================== SPINNER & UTILITIES ==================== */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 650ms linear infinite;
+      display: inline-block;
+    }
+
+    .spinner.dark {
+      border-color: rgba(28, 45, 39, 0.2);
+      border-top-color: var(--accent);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-block {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 960px) {
+      .options-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .admin-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .hero { padding: 72px 0 56px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .modal { padding: 28px 22px; }
+      .admin-login-box { padding: 32px 24px; }
+    }
+  </style>
 </head>
-
 <body>
-<header>
-  <a class="logo" href="#home">FEEL<span>SIX</span></a>
-  <nav class="nav" id="navigation">
-    <a href="#experiences">Experiences</a>
-    <a href="#manifesto">Our World</a>
-    <a href="#senses">Six Senses</a>
-    <a href="#connect">Connect</a>
-    <a class="nav-cta" href="#experiences">Explore Events ↗</a>
-  </nav>
-  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
-</header>
 
-<main>
-<section class="hero" id="home">
-  <div class="hero-photo"></div>
-  <div class="hero-content">
-    <div class="hero-kicker eyebrow">Six senses. One room.</div>
-    <h1>YOU DON'T<br>JUST GO OUT.<br>YOU <em>feel</em><br>SOMETHING.</h1>
-    <div class="hero-bottom">
-      <p>Unexpected music. Unplanned conversations. New faces, familiar feelings. Step into experiences that stay with you long after the night ends.</p>
-      <a class="btn" href="#experiences">Discover the feeling <span>↗</span></a>
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand-wordmark" onclick="navigateHome(event)">
+        <span class="brand-mark">B</span>
+        <span>Bonzer World</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#vote" onclick="navigateHome(event, 'vote')">Vote</a>
+        <a href="#vote" class="nav-cta" onclick="navigateHome(event, 'vote')">Cast Your Vote</a>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+        &#9776;
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#vote" onclick="navigateHome(event, 'vote'); toggleMobileMenu(false);">Vote</a>
+      <a href="#vote" class="nav-cta" style="text-align:center;" onclick="navigateHome(event, 'vote'); toggleMobileMenu(false);">Cast Your Vote</a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top">
+
+    <!-- ======== PUBLIC VIEW ======== -->
+    <div id="publicView">
+      <section class="hero">
+        <div class="container">
+          <div class="eyebrow">Official Community Poll</div>
+          <h1>YOUR VOTE. YOUR CHOICE.</h1>
+          <p>Help us choose. Your opinion matters. Cast your vote and be part of the decision.</p>
+          <a href="#vote" class="btn-primary">Cast Your Vote</a>
+        </div>
+      </section>
+
+      <section id="vote" class="voting-section">
+        <div class="container">
+          <div class="section-header" id="votingHeader">
+            <h2>Select One Name</h2>
+            <p>Each verified email address is eligible for one permanent vote.</p>
+          </div>
+
+          <!-- Loading State -->
+          <div id="pollLoading" class="loading-block">
+            <span class="spinner dark" style="width:28px;height:28px;"></span>
+            <span>Loading official ballot...</span>
+          </div>
+
+          <!-- Config Missing / Error State -->
+          <div id="pollError" class="state-card hidden">
+            <div class="state-icon muted">!</div>
+            <h2>Unable to Load Ballot</h2>
+            <p id="pollErrorText">Please verify your Supabase credentials and try again.</p>
+            <button class="btn-secondary" onclick="loadPublicPoll()">Try Again</button>
+          </div>
+
+          <!-- Closed State -->
+          <div id="pollClosed" class="state-card hidden">
+            <div class="state-icon muted">&mdash;</div>
+            <h2>Voting Closed</h2>
+            <p>Voting is currently closed. Thank you for your interest.</p>
+            <a href="#top" class="btn-secondary">Back to Top</a>
+          </div>
+
+          <!-- Options Grid -->
+          <div id="optionsGrid" class="options-grid hidden"></div>
+
+          <!-- Success State -->
+          <div id="voteSuccess" class="state-card hidden">
+            <div class="state-icon success">&#10003;</div>
+            <h2>THANK YOU FOR VOTING!</h2>
+            <p>Your vote has been successfully submitted. We appreciate your participation in Bonzer World.</p>
+            <button class="btn-primary" onclick="resetToHome()">Back to Home</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======== ADMIN VIEW (/admin or #admin) ======== -->
+    <div id="adminView" class="hidden">
+      <div class="container admin-wrap">
+
+        <!-- Admin Login Screen -->
+        <div id="adminLoginBox" class="admin-login-box">
+          <div class="modal-step-badge">Private Portal</div>
+          <h2>Admin Login</h2>
+          <p>Sign in with your authorised Bonzer World administrator account to view private results and manage the poll.</p>
+          <div id="adminLoginAlert" class="alert error"></div>
+          <form id="adminLoginForm">
+            <div class="field">
+              <label for="adminEmail">Email Address</label>
+              <input type="email" id="adminEmail" required placeholder="admin@bonzerworld.com" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="adminPassword">Password</label>
+              <input type="password" id="adminPassword" required placeholder="Enter password" autocomplete="current-password" />
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;" id="adminLoginBtn">
+              Sign In to Dashboard
+            </button>
+          </form>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="hidden">
+          <div class="admin-topbar">
+            <div>
+              <div class="modal-step-badge">Bonzer World Private Console</div>
+              <h2>Voting Results Dashboard</h2>
+              <div style="margin-top:8px; display:flex; align-items:center; gap:10px;">
+                <span id="adminStatusBadge" class="status-badge active">Active</span>
+                <span id="adminLastUpdated" style="font-size:0.82rem; color:var(--ink-muted);"></span>
+              </div>
+            </div>
+            <div class="admin-actions-bar">
+              <button class="btn-secondary" onclick="loadAdminData()">&#8635; Refresh</button>
+              <button class="btn-secondary" onclick="exportCSV()">&#8681; Export CSV</button>
+              <button class="btn-secondary" id="togglePollBtn" onclick="togglePollStatus()">Close Voting</button>
+              <button class="btn-danger" onclick="adminLogout()">Log Out</button>
+            </div>
+          </div>
+
+          <div id="adminAlert" class="alert"></div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Verified Votes</div>
+              <div class="kpi-value" id="kpiTotal">0</div>
+              <div class="kpi-sub">Unique verified voters</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiOpt1Label">CLOCKATE</div>
+              <div class="kpi-value" id="kpiOpt1Val">0</div>
+              <div class="kpi-sub" id="kpiOpt1Pct">0%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiOpt2Label">MAHFIL</div>
+              <div class="kpi-value" id="kpiOpt2Val">0</div>
+              <div class="kpi-sub" id="kpiOpt2Pct">0%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiOpt3Label">ATENITE</div>
+              <div class="kpi-value" id="kpiOpt3Val">0</div>
+              <div class="kpi-sub" id="kpiOpt3Pct">0%</div>
+            </div>
+          </div>
+
+          <div class="admin-grid-2">
+            <!-- Results Chart -->
+            <div class="panel" style="margin-bottom:0;">
+              <h3>Vote Distribution</h3>
+              <div id="resultsBars"></div>
+              <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:0.84rem; color:var(--ink-soft);">
+                Last vote timestamp: <strong id="lastVoteTimestamp">No votes yet</strong>
+              </div>
+            </div>
+
+            <!-- Edit Option Names -->
+            <div class="panel" style="margin-bottom:0;">
+              <h3>Edit Voting Names</h3>
+              <form id="editOptionsForm">
+                <div id="editOptionsInputs"></div>
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:8px;" id="saveOptionsBtn">
+                  Save Option Names
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Individual Vote Activity -->
+          <div class="panel">
+            <h3>Recent Vote Activity</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Selected Option</th>
+                    <th>Voter ID (Anonymous Ref)</th>
+                    <th>Timestamp (Local)</th>
+                  </tr>
+                </thead>
+                <tbody id="votesTableBody">
+                  <tr><td colspan="4" style="text-align:center; color:var(--ink-muted);">No votes recorded yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== VOTING MODAL (OTP + CONFIRMATION) ==================== -->
+  <div class="modal-backdrop" id="voteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" onclick="closeVoteModal()" aria-label="Close">&times;</button>
+
+      <!-- Step 1: Enter Email -->
+      <div id="stepEmail">
+        <div class="modal-step-badge">Step 1 of 3 &mdash; Identity Verification</div>
+        <h3 id="modalTitle">Verify Your Email</h3>
+        <p class="modal-sub">We will send a one-time verification code to ensure every voter casts only one vote.</p>
+        <div class="selected-pill">Selected: <span id="selectedOptionName1"></span></div>
+        <div id="step1Alert" class="alert error"></div>
+        <form id="emailForm">
+          <div class="field">
+            <label for="voterEmail">Email Address</label>
+            <input type="email" id="voterEmail" required placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn-primary" style="width:100%;" id="sendOtpBtn">Send Verification Code</button>
+            <button type="button" class="link-btn" onclick="closeVoteModal()">Cancel and choose another option</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 2: Enter OTP -->
+      <div id="stepOtp" class="hidden">
+        <div class="modal-step-badge">Step 2 of 3 &mdash; Enter Code</div>
+        <h3>Enter Verification Code</h3>
+        <p class="modal-sub">Enter the verification code sent to <strong id="otpEmailDisplay"></strong>.</p>
+        <div id="step2Alert" class="alert"></div>
+        <form id="otpForm">
+          <div class="field">
+            <label for="otpCode">One-Time Code</label>
+            <input type="text" id="otpCode" class="otp-input" inputmode="numeric" required placeholder="000000" maxlength="8" autocomplete="one-time-code" />
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn-primary" style="width:100%;" id="verifyOtpBtn">Verify Code</button>
+            <button type="button" class="link-btn" id="resendOtpBtn" onclick="resendOtp()">Resend verification code</button>
+            <button type="button" class="link-btn" onclick="showModalStep('stepEmail')">Change email address</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 3: Final Confirmation -->
+      <div id="stepConfirm" class="hidden">
+        <div class="modal-step-badge">Step 3 of 3 &mdash; Final Confirmation</div>
+        <h3>Confirm Your Vote</h3>
+        <p class="modal-sub">You are verified as <strong id="verifiedEmailDisplay"></strong>. Votes are permanent and cannot be changed once submitted.</p>
+        <div class="selected-pill">Your Vote: <span id="selectedOptionName3"></span></div>
+        <div id="step3Alert" class="alert error"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-primary" style="width:100%;" id="confirmVoteBtn" onclick="submitFinalVote()">
+            Confirm &amp; Submit Vote
+          </button>
+          <button type="button" class="link-btn" onclick="closeVoteModal()">Cancel</button>
+        </div>
+      </div>
+
     </div>
   </div>
-  <div class="scroll-line">Scroll to explore ↓</div>
-  <div class="hero-index">MUMBAI · INDIA &nbsp; / &nbsp; EST. 2026</div>
-</section>
 
-<section class="events-section" id="experiences">
- <div class="container">
-  <div class="section-head">
-   <div>
-    <div class="eyebrow">The moments worth stepping out for</div>
-    <h2>WHAT'S <em>HAPPENING.</em></h2>
-   </div>
-   <p class="section-note">Not just another night out. Discover intimate gatherings, live performances and experiences made to be felt.</p>
-  </div>
-  <div class="events-grid" id="eventsGrid"></div>
- </div>
-</section>
-
-<section class="manifesto" id="manifesto">
- <div class="container">
-  <div class="eyebrow">A little more than an event</div>
-  <h2 class="serif">STRANGERS TODAY.<br><em>STORIES TOMORROW.</em></h2>
-  <p>We believe the best moments happen unexpectedly. A song you didn't know you needed. A conversation you didn't plan. A room full of people who were strangers just moments ago. FEELSIX is about experiencing more, feeling deeper and connecting beyond the ordinary.</p>
- </div>
-</section>
-
-<section class="senses-section" id="senses">
- <div class="container">
-  <div class="eyebrow">The philosophy behind FEELSIX</div>
-  <h2 class="serif" style="font-size:clamp(43px,6vw,75px);margin-top:15px">MORE THAN FIVE.<br><em style="color:var(--accent)">A SIXTH FEELING.</em></h2>
-  <p class="senses-intro">Every experience is a combination of little things. The atmosphere, the music, the taste, the people and that unexplainable feeling that makes a moment unforgettable.</p>
-  <div class="senses-list">
-   <div class="sense-row"><span class="sense-number">01</span><h3>Sight</h3><p>Spaces, details and atmospheres that make you stop and look.</p><span class="sense-symbol">◉</span></div>
-   <div class="sense-row"><span class="sense-number">02</span><h3>Sound</h3><p>Live music, intimate performances and sounds that move you.</p><span class="sense-symbol">♫</span></div>
-   <div class="sense-row"><span class="sense-number">03</span><h3>Smell</h3><p>The atmosphere and little details that make a place memorable.</p><span class="sense-symbol">✳</span></div>
-   <div class="sense-row"><span class="sense-number">04</span><h3>Taste</h3><p>Discovering flavours, food and drinks along the way.</p><span class="sense-symbol">◇</span></div>
-   <div class="sense-row"><span class="sense-number">05</span><h3>Touch</h3><p>Being present, sharing a moment and feeling the energy around you.</p><span class="sense-symbol">✧</span></div>
-   <div class="sense-row"><span class="sense-number">06</span><h3>Intuition</h3><p>That sixth sense. The connection you can't explain, but instantly feel.</p><span class="sense-symbol">∞</span></div>
-  </div>
- </div>
-</section>
-
-<section class="social-section" id="connect">
- <div class="container social-layout">
-  <div>
-   <div class="eyebrow">A world beyond the ordinary</div>
-   <h2>FIND YOUR<br>PEOPLE.<br><em>FEEL YOUR WORLD.</em></h2>
-   <p>Come for the music. Stay for the people. Whether you're discovering a new artist, meeting someone unexpected or simply enjoying the moment, there's a place for you here.</p>
-   <a href="#experiences" class="btn" style="margin-top:30px">Find your next experience ↗</a>
-  </div>
-  <div class="social-photo">
-   <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1100&q=85" alt="Friends sharing a memorable evening together" loading="lazy">
-   <div class="social-stamp">Good people.<br>Great feelings.</div>
-  </div>
- </div>
-</section>
-
-<section class="booking-strip">
- <div class="container">
-  <div class="eyebrow">Your next story starts here</div>
-  <h2 class="serif">UNTIL THE NEXT <em>FEELING.</em></h2>
-  <p>Discover something different. Meet someone new. Make an evening worth remembering.</p>
-  <a href="#experiences" class="btn">Explore experiences ↗</a>
- </div>
-</section>
-</main>
-
-<footer>
- <div class="container">
-  <div class="footer-top">
-   <div class="footer-brand">
-    <a class="logo" href="#home">FEEL<span>SIX</span></a>
-    <p>Curated experiences. Live moments. Real connections. Feel the six senses.</p>
-   </div>
-   <div class="footer-links">
-    <a href="#experiences">Experiences</a>
-    <a href="#manifesto">Our world</a>
-    <a href="#senses">Six senses</a>
-    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
-   </div>
-  </div>
-  <div class="footer-bottom">
-   <span>© 2026 FEELSIX. ALL RIGHTS RESERVED.</span>
-   <span>MADE FOR THE MOMENTS THAT MATTER.</span>
-  </div>
- </div>
-</footer>
-
-<div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <div class="modal-box">
-  <button class="modal-close" id="closeModal" aria-label="Close">×</button>
-  <div class="eyebrow">Make it a night to remember</div>
-  <h2 id="modalTitle">Book your experience</h2>
-  <p class="modal-description" id="modalDescription"></p>
-  <p class="modal-detail" id="modalDate"></p>
-  <p class="modal-detail" id="modalVenue"></p>
-  <form id="bookingForm">
-   <label class="form-label" for="passType">Choose your pass</label>
-   <select id="passType" required>
-    <option value="Standard" data-price="1200">Standard — ₹1,200</option>
-    <option value="Premium" data-price="1500">Premium — ₹1,500</option>
-    <option value="Exclusive" data-price="2000">Exclusive — ₹2,000</option>
-   </select>
-   <label class="form-label" for="quantity">Number of passes</label>
-   <select id="quantity">
-    <option value="1">1 pass</option><option value="2">2 passes</option>
-    <option value="3">3 passes</option><option value="4">4 passes</option>
-    <option value="5">5 passes</option><option value="6">6 passes</option>
-   </select>
-   <label class="form-label" for="customerName">Your name</label>
-   <input class="modal-input" id="customerName" type="text" placeholder="Enter your name" required>
-   <label class="form-label" for="customerPhone">WhatsApp number</label>
-   <input class="modal-input" id="customerPhone" type="tel" placeholder="Enter your number" required>
-   <p id="totalPrice" style="font-weight:700;font-size:14px;margin-top:18px">Total: ₹1,200</p>
-   <button class="btn modal-submit" type="submit">Continue on WhatsApp ↗</button>
-  </form>
- </div>
-</div>
-<div class="toast" id="toast"></div>
-
-<script>
-/* ============================
-   FEELSIX WEBSITE CONFIGURATION
-   ============================ */
-
-// Replace this with your WhatsApp number.
-// Use country code, numbers only. Example: 919876543210
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
-
-// Update these sample events with your confirmed event details.
-const EVENTS = [
- {
-  id:1,
-  name:"THE UNPLUGGED EVENING",
-  category:"LIVE MUSIC · ACOUSTIC",
-  description:"An intimate evening of soulful voices, acoustic sounds and beautiful company.",
-  date:"COMING SOON",
-  venue:"Mumbai",
-  price:1200,
-  image:"https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85",
-  tag:"LIVE MUSIC"
- },
- {
-  id:2,
-  name:"STRANGERS & STORIES",
-  category:"SOCIAL MIXER · CONNECTIONS",
-  description:"A curated social gathering where conversations begin and new connections happen.",
-  date:"COMING SOON",
-  venue:"South Mumbai",
-  price:1200,
-  image:"https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85",
-  tag:"SOCIAL EXPERIENCE"
- },
- {
-  id:3,
-  name:"THE LISTENING SESSION",
-  category:"MUSIC · CULTURE",
-  description:"Discover music differently. An intimate space for sounds, stories and shared moments.",
-  date:"COMING SOON",
-  venue:"Mumbai",
-  price:1500,
-  image:"https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=85",
-  tag:"CURATED EXPERIENCE"
- },
- {
-  id:4,
-  name:"AFTERGLOW",
-  category:"DJ · SOCIAL NIGHT",
-  description:"Good music, a lively atmosphere and a night that deserves to last a little longer.",
-  date:"COMING SOON",
-  venue:"Mumbai",
-  price:1500,
-  image:"https://images.unsplash.com/photo-1571266028243-d220c9c3b7a2?auto=format&fit=crop&w=900&q=85",
-  tag:"NIGHTLIFE"
- },
- {
-  id:5,
-  name:"THE JAZZ ROOM",
-  category:"JAZZ · LIVE PERFORMANCE",
-  description:"A close-up live music experience celebrating timeless sounds and talented artists.",
-  date:"COMING SOON",
-  venue:"South Mumbai",
-  price:2000,
-  image:"https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=900&q=85",
-  tag:"LIVE PERFORMANCE"
- },
- {
-  id:6,
-  name:"THE SOCIAL TABLE",
-  category:"FOOD · PEOPLE · EXPERIENCES",
-  description:"A relaxed gathering built around good conversations, shared tables and new faces.",
-  date:"COMING SOON",
-  venue:"Mumbai",
-  price:1200,
-  image:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85",
-  tag:"SOCIAL GATHERING"
- }
-];
-
-const eventsGrid = document.getElementById("eventsGrid");
-const modal = document.getElementById("bookingModal");
-let selectedEvent = null;
-
-function renderEvents(){
- eventsGrid.innerHTML = EVENTS.map(event => `
-  <article class="event-card" data-event="${event.id}" tabindex="0" role="button" aria-label="View ${event.name}">
-   <div class="event-image">
-    <img src="${event.image}" alt="${event.name}" loading="lazy">
-    <span class="event-tag">${event.tag}</span>
-   </div>
-   <div class="event-info">
-    <div class="event-meta">${event.category}</div>
-    <h3>${event.name}</h3>
-    <p>${event.description}</p>
-    <div class="event-foot">
-     <span class="event-price">PASSES FROM ₹${event.price.toLocaleString("en-IN")}</span>
-     <span class="event-link">Discover ↗</span>
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">BONZER WORLD</div>
+      <div>&copy; <span id="footerYear"></span> Bonzer World. All rights reserved.</div>
     </div>
-   </div>
-  </article>
- `).join("");
+  </footer>
 
- document.querySelectorAll(".event-card").forEach(card => {
-  card.addEventListener("click", () => openBooking(Number(card.dataset.event)));
-  card.addEventListener("keydown", e => {
-   if(e.key === "Enter" || e.key === " "){
-    e.preventDefault();
-    openBooking(Number(card.dataset.event));
-   }
-  });
- });
-}
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // SUPABASE CONFIGURATION — REPLACE WITH YOUR PROJECT CREDENTIALS
+    // Use ONLY the Project URL and Publishable/Anon Key (NEVER the service_role key)
+    // =========================================================================
+    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
 
-function openBooking(id){
- selectedEvent = EVENTS.find(event => event.id === id);
- if(!selectedEvent) return;
- document.getElementById("modalTitle").textContent = selectedEvent.name;
- document.getElementById("modalDescription").textContent = selectedEvent.description;
- document.getElementById("modalDate").textContent = "DATE: " + selectedEvent.date;
- document.getElementById("modalVenue").textContent = "LOCATION: " + selectedEvent.venue;
+    const isConfigured =
+      SUPABASE_URL &&
+      SUPABASE_ANON_KEY &&
+      !SUPABASE_URL.includes('YOUR_SUPABASE_URL') &&
+      !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
 
- const passType = document.getElementById("passType");
- passType.value = selectedEvent.price >= 2000 ? "Exclusive" :
-                  selectedEvent.price >= 1500 ? "Premium" : "Standard";
- updateTotal();
- modal.classList.add("show");
- document.body.style.overflow = "hidden";
-}
+    const supabaseClient = isConfigured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
-function closeBooking(){
- modal.classList.remove("show");
- document.body.style.overflow = "";
-}
+    // App State
+    let currentPoll = null;
+    let pollOptions = [];
+    let selectedOption = null;
+    let voterEmail = '';
+    let adminVotesCache = [];
 
-function updateTotal(){
- const option = document.getElementById("passType").selectedOptions[0];
- const price = Number(option.dataset.price);
- const quantity = Number(document.getElementById("quantity").value);
- document.getElementById("totalPrice").textContent =
-  "Total: ₹" + (price * quantity).toLocaleString("en-IN");
-}
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
 
-document.getElementById("passType").addEventListener("change", updateTotal);
-document.getElementById("quantity").addEventListener("change", updateTotal);
-document.getElementById("closeModal").addEventListener("click", closeBooking);
-modal.addEventListener("click", e => {
- if(e.target === modal) closeBooking();
-});
-document.addEventListener("keydown", e => {
- if(e.key === "Escape") closeBooking();
-});
+    // ==================== ROUTING ====================
+    function isAdminRoute() {
+      const hash = window.location.hash.toLowerCase();
+      const path = window.location.pathname.toLowerCase();
+      return hash === '#admin' || hash === '#/admin' || path.endsWith('/admin') || path.endsWith('/admin/');
+    }
 
-document.getElementById("bookingForm").addEventListener("submit", function(e){
- e.preventDefault();
+    function applyRoute() {
+      const publicView = document.getElementById('publicView');
+      const adminView = document.getElementById('adminView');
 
- if(!selectedEvent) return;
+      if (isAdminRoute()) {
+        publicView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        checkAdminSession();
+      } else {
+        adminView.classList.add('hidden');
+        publicView.classList.remove('hidden');
+        loadPublicPoll();
+      }
+    }
 
- if(WHATSAPP_NUMBER.includes("X")){
-  alert("Please add your real WhatsApp business number in the website configuration first.");
-  return;
- }
+    function navigateHome(e, sectionId) {
+      if (isAdminRoute()) {
+        e.preventDefault();
+        window.location.hash = '';
+        history.pushState('', document.title, window.location.pathname);
+        applyRoute();
+        if (sectionId) {
+          setTimeout(() => {
+            const el = document.getElementById(sectionId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 120);
+        }
+      }
+    }
 
- const name = document.getElementById("customerName").value.trim();
- const phone = document.getElementById("customerPhone").value.trim();
- const pass = document.getElementById("passType").value;
- const quantity = Number(document.getElementById("quantity").value);
- const price = Number(document.getElementById("passType").selectedOptions[0].dataset.price);
- const total = price * quantity;
+    function toggleMobileMenu(force) {
+      const nav = document.getElementById('mobileNav');
+      if (typeof force === 'boolean') {
+        nav.classList.toggle('open', force);
+      } else {
+        nav.classList.toggle('open');
+      }
+    }
 
- if(!name || !phone){
-  alert("Please enter your name and WhatsApp number.");
-  return;
- }
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => toggleMobileMenu());
+    window.addEventListener('hashchange', applyRoute);
+    window.addEventListener('DOMContentLoaded', applyRoute);
 
- const message =
-  "Hello FEELSIX! I would like to enquire about booking an experience.%0A%0A" +
-  "Event: " + encodeURIComponent(selectedEvent.name) + "%0A" +
-  "Name: " + encodeURIComponent(name) + "%0A" +
-  "Customer WhatsApp: " + encodeURIComponent(phone) + "%0A" +
-  "Pass: " + encodeURIComponent(pass) + "%0A" +
-  "Quantity: " + quantity + "%0A" +
-  "Estimated Total: ₹" + total.toLocaleString("en-IN") + "%0A%0A" +
-  "Please share the booking and payment details.";
+    // ==================== HELPERS ====================
+    function showAlert(id, message, type = 'error') {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `alert show ${type}`;
+      el.textContent = message;
+    }
 
- const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
- window.open(url, "_blank", "noopener");
- closeBooking();
-});
+    function clearAlert(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'alert';
+      el.textContent = '';
+    }
 
-document.getElementById("menuBtn").addEventListener("click", () => {
- document.getElementById("navigation").classList.toggle("open");
-});
+    function setLoading(btnId, loading, defaultText) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.disabled = loading;
+      btn.innerHTML = loading ? '<span class="spinner"></span> Please wait...' : defaultText;
+    }
 
-document.querySelectorAll(".nav a").forEach(link => {
- link.addEventListener("click", () => {
-  document.getElementById("navigation").classList.remove("open");
- });
-});
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
 
-renderEvents();
-</script>
+    // ==================== PUBLIC POLL LOADING ====================
+    async function loadPublicPoll() {
+      const loadingEl = document.getElementById('pollLoading');
+      const errorEl = document.getElementById('pollError');
+      const closedEl = document.getElementById('pollClosed');
+      const gridEl = document.getElementById('optionsGrid');
+      const successEl = document.getElementById('voteSuccess');
+      const headerEl = document.getElementById('votingHeader');
+
+      loadingEl.classList.remove('hidden');
+      errorEl.classList.add('hidden');
+      closedEl.classList.add('hidden');
+      gridEl.classList.add('hidden');
+      successEl.classList.add('hidden');
+      headerEl.classList.remove('hidden');
+
+      if (!supabaseClient) {
+        loadingEl.classList.add('hidden');
+        document.getElementById('pollErrorText').textContent =
+          'Supabase is not configured yet. Please add your SUPABASE_URL and SUPABASE_ANON_KEY inside index.html.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const { data: polls, error: pollErr } = await supabaseClient
+          .from('polls')
+          .select('id, title, is_active, created_at')
+          .order('created_at', { ascending: true })
+          .limit(1);
+
+        if (pollErr) throw pollErr;
+        if (!polls || polls.length === 0) {
+          throw new Error('No active poll found. Please run the Supabase SQL setup script.');
+        }
+
+        currentPoll = polls[0];
+
+        if (!currentPoll.is_active) {
+          loadingEl.classList.add('hidden');
+          headerEl.classList.add('hidden');
+          closedEl.classList.remove('hidden');
+          return;
+        }
+
+        const { data: options, error: optErr } = await supabaseClient
+          .from('poll_options')
+          .select('id, poll_id, option_name, display_order')
+          .eq('poll_id', currentPoll.id)
+          .order('display_order', { ascending: true });
+
+        if (optErr) throw optErr;
+        pollOptions = options || [];
+
+        renderOptionCards();
+        loadingEl.classList.add('hidden');
+        gridEl.classList.remove('hidden');
+      } catch (err) {
+        loadingEl.classList.add('hidden');
+        document.getElementById('pollErrorText').textContent = err.message || 'Network error. Please try again.';
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function renderOptionCards() {
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = pollOptions
+        .map((opt, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          const safeName = escapeHtml(opt.option_name);
+          return `
+            <article class="vote-card">
+              <div class="option-index">Option ${num}</div>
+              <h3 class="option-title">${safeName}</h3>
+              <p class="option-desc">Your choice matters.</p>
+              <button class="btn-vote" onclick="selectOption('${opt.id}')">
+                Vote for ${safeName}
+              </button>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // ==================== VOTING MODAL FLOW ====================
+    function selectOption(optionId) {
+      selectedOption = pollOptions.find((o) => o.id === optionId);
+      if (!selectedOption) return;
+
+      document.getElementById('selectedOptionName1').textContent = selectedOption.option_name;
+      document.getElementById('selectedOptionName3').textContent = selectedOption.option_name;
+      clearAlert('step1Alert');
+      clearAlert('step2Alert');
+      clearAlert('step3Alert');
+      showModalStep('stepEmail');
+      document.getElementById('voteModal').classList.add('open');
+      setTimeout(() => document.getElementById('voterEmail').focus(), 100);
+    }
+
+    function closeVoteModal() {
+      document.getElementById('voteModal').classList.remove('open');
+    }
+
+    function showModalStep(stepId) {
+      ['stepEmail', 'stepOtp', 'stepConfirm'].forEach((id) => {
+        document.getElementById(id).classList.toggle('hidden', id !== stepId);
+      });
+    }
+
+    // Step 1: Send Email OTP
+    document.getElementById('emailForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlert('step1Alert');
+      voterEmail = document.getElementById('voterEmail').value.trim().toLowerCase();
+
+      if (!voterEmail) {
+        showAlert('step1Alert', 'Please enter a valid email address.');
+        return;
+      }
+
+      setLoading('sendOtpBtn', true, 'Send Verification Code');
+      try {
+        const { error } = await supabaseClient.auth.signInWithOtp({
+          email: voterEmail,
+          options: { shouldCreateUser: true }
+        });
+
+        if (error) throw error;
+
+        document.getElementById('otpEmailDisplay').textContent = voterEmail;
+        document.getElementById('otpCode').value = '';
+        showModalStep('stepOtp');
+        showAlert('step2Alert', 'Verification code sent. Please check your inbox (and spam folder).', 'success');
+        setTimeout(() => document.getElementById('otpCode').focus(), 100);
+      } catch (err) {
+        showAlert('step1Alert', err.message || 'Could not send OTP. Please try again.');
+      } finally {
+        setLoading('sendOtpBtn', false, 'Send Verification Code');
+      }
+    });
+
+    async function resendOtp() {
+      clearAlert('step2Alert');
+      if (!voterEmail) return;
+      try {
+        const { error } = await supabaseClient.auth.signInWithOtp({
+          email: voterEmail,
+          options: { shouldCreateUser: true }
+        });
+        if (error) throw error;
+        showAlert('step2Alert', 'A new verification code has been sent to your email.', 'success');
+      } catch (err) {
+        showAlert('step2Alert', err.message || 'Failed to resend code.');
+      }
+    }
+
+    // Step 2: Verify OTP
+    document.getElementById('otpForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlert('step2Alert');
+      const token = document.getElementById('otpCode').value.trim();
+
+      if (!token) {
+        showAlert('step2Alert', 'Please enter the verification code.');
+        return;
+      }
+
+      setLoading('verifyOtpBtn', true, 'Verify Code');
+      try {
+        const { data, error } = await supabaseClient.auth.verifyOtp({
+          email: voterEmail,
+          token,
+          type: 'email'
+        });
+
+        if (error) {
+          throw new Error(
+            error.message.toLowerCase().includes('expired')
+              ? 'This verification code has expired. Please request a new code.'
+              : 'Invalid verification code. Please check and try again.'
+          );
+        }
+
+        // Check if this verified user has already voted in this poll
+        const { data: alreadyVoted, error: checkErr } = await supabaseClient.rpc('has_user_voted', {
+          p_poll_id: currentPoll.id
+        });
+
+        if (!checkErr && alreadyVoted) {
+          await supabaseClient.auth.signOut();
+          showAlert('step2Alert', 'This email address has already submitted a vote for this poll. Only one vote is allowed per person.', 'error');
+          return;
+        }
+
+        document.getElementById('verifiedEmailDisplay').textContent = data.user.email || voterEmail;
+        clearAlert('step3Alert');
+        showModalStep('stepConfirm');
+      } catch (err) {
+        showAlert('step2Alert', err.message || 'Verification failed. Please try again.', 'error');
+      } finally {
+        setLoading('verifyOtpBtn', false, 'Verify Code');
+      }
+    });
+
+    // Step 3: Submit Final Vote
+    async function submitFinalVote() {
+      clearAlert('step3Alert');
+      setLoading('confirmVoteBtn', true, 'Confirm & Submit Vote');
+
+      try {
+        const { data: userData, error: userErr } = await supabaseClient.auth.getUser();
+        if (userErr || !userData.user) {
+          throw new Error('Your verification session expired. Please verify your email again.');
+        }
+
+        const { error: insertErr } = await supabaseClient.from('votes').insert({
+          poll_id: currentPoll.id,
+          option_id: selectedOption.id,
+          user_id: userData.user.id
+        });
+
+        if (insertErr) {
+          if (insertErr.code === '23505') {
+            throw new Error('Duplicate vote prevented: This verified email has already voted in this poll.');
+          }
+          if (insertErr.code === '42501') {
+            throw new Error('Voting is currently closed or not permitted at this time.');
+          }
+          throw insertErr;
+        }
+
+        // Sign out voter session cleanly so they don't stay signed in on shared devices
+        await supabaseClient.auth.signOut();
+
+        closeVoteModal();
+        document.getElementById('optionsGrid').classList.add('hidden');
+        document.getElementById('votingHeader').classList.add('hidden');
+        document.getElementById('voteSuccess').classList.remove('hidden');
+        document.getElementById('voteSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        showAlert('step3Alert', err.message || 'Failed to submit vote. Please try again.', 'error');
+      } finally {
+        setLoading('confirmVoteBtn', false, 'Confirm & Submit Vote');
+      }
+    }
+
+    function resetToHome() {
+      loadPublicPoll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== ADMIN AUTH & DASHBOARD ====================
+    async function checkAdminSession() {
+      const loginBox = document.getElementById('adminLoginBox');
+      const dashboard = document.getElementById('adminDashboard');
+      clearAlert('adminLoginAlert');
+
+      if (!supabaseClient) {
+        loginBox.classList.remove('hidden');
+        dashboard.classList.add('hidden');
+        showAlert('adminLoginAlert', 'Supabase credentials are not configured in index.html.');
+        return;
+      }
+
+      const { data: sessionData } = await supabaseClient.auth.getSession();
+      if (!sessionData.session) {
+        loginBox.classList.remove('hidden');
+        dashboard.classList.add('hidden');
+        return;
+      }
+
+      const isAdmin = await verifyAdminRole();
+      if (!isAdmin) {
+        await supabaseClient.auth.signOut();
+        loginBox.classList.remove('hidden');
+        dashboard.classList.add('hidden');
+        showAlert('adminLoginAlert', 'Access denied. This account is not an authorised Bonzer World administrator.');
+        return;
+      }
+
+      loginBox.classList.add('hidden');
+      dashboard.classList.remove('hidden');
+      loadAdminData();
+    }
+
+    async function verifyAdminRole() {
+      const { data, error } = await supabaseClient.rpc('is_admin');
+      if (error) return false;
+      return Boolean(data);
+    }
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlert('adminLoginAlert');
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+
+      setLoading('adminLoginBtn', true, 'Sign In to Dashboard');
+      try {
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        const isAdmin = await verifyAdminRole();
+        if (!isAdmin) {
+          await supabaseClient.auth.signOut();
+          throw new Error('Access denied. This account does not have administrator privileges.');
+        }
+
+        document.getElementById('adminLoginBox').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        loadAdminData();
+      } catch (err) {
+        showAlert('adminLoginAlert', err.message || 'Invalid credentials.');
+      } finally {
+        setLoading('adminLoginBtn', false, 'Sign In to Dashboard');
+      }
+    });
+
+    async function adminLogout() {
+      await supabaseClient.auth.signOut();
+      document.getElementById('adminPassword').value = '';
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('adminLoginBox').classList.remove('hidden');
+    }
+
+    async function loadAdminData() {
+      clearAlert('adminAlert');
+      try {
+        const { data: polls, error: pErr } = await supabaseClient
+          .from('polls')
+          .select('id, title, is_active, created_at')
+          .order('created_at', { ascending: true })
+          .limit(1);
+
+        if (pErr) throw pErr;
+        if (!polls || polls.length === 0) throw new Error('No poll found.');
+        currentPoll = polls[0];
+
+        const { data: options, error: oErr } = await supabaseClient
+          .from('poll_options')
+          .select('id, option_name, display_order')
+          .eq('poll_id', currentPoll.id)
+          .order('display_order', { ascending: true });
+
+        if (oErr) throw oErr;
+        pollOptions = options || [];
+
+        const { data: votes, error: vErr } = await supabaseClient
+          .from('votes')
+          .select('id, option_id, user_id, created_at')
+          .eq('poll_id', currentPoll.id)
+          .order('created_at', { ascending: false });
+
+        if (vErr) throw vErr;
+        adminVotesCache = votes || [];
+
+        renderAdminDashboard();
+      } catch (err) {
+        showAlert('adminAlert', err.message || 'Failed to load admin data.', 'error');
+      }
+    }
+
+    function renderAdminDashboard() {
+      // Status badge & toggle button
+      const badge = document.getElementById('adminStatusBadge');
+      const toggleBtn = document.getElementById('togglePollBtn');
+      if (currentPoll.is_active) {
+        badge.className = 'status-badge active';
+        badge.textContent = 'Voting Active';
+        toggleBtn.textContent = 'Close Voting';
+      } else {
+        badge.className = 'status-badge closed';
+        badge.textContent = 'Voting Closed';
+        toggleBtn.textContent = 'Reopen Voting';
+      }
+
+      document.getElementById('adminLastUpdated').textContent =
+        'Updated ' + new Date().toLocaleTimeString();
+
+      const total = adminVotesCache.length;
+      document.getElementById('kpiTotal').textContent = total;
+
+      const counts = {};
+      pollOptions.forEach((o) => { counts[o.id] = 0; });
+      adminVotesCache.forEach((v) => {
+        if (counts[v.option_id] !== undefined) counts[v.option_id]++;
+      });
+
+      const barClasses = ['', 'gold', 'slate'];
+      const barsHtml = pollOptions
+        .map((opt, idx) => {
+          const c = counts[opt.id] || 0;
+          const pct = total > 0 ? ((c / total) * 100).toFixed(1) : '0.0';
+
+          if (idx < 3) {
+            document.getElementById(`kpiOpt${idx + 1}Label`).textContent = opt.option_name;
+            document.getElementById(`kpiOpt${idx + 1}Val`).textContent = c;
+            document.getElementById(`kpiOpt${idx + 1}Pct`).textContent = `${pct}% share`;
+          }
+
+          return `
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>${escapeHtml(opt.option_name)}</span>
+                <span class="stats">${c} votes &mdash; ${pct}%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill ${barClasses[idx % 3]}" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+      document.getElementById('resultsBars').innerHTML = barsHtml;
+
+      document.getElementById('lastVoteTimestamp').textContent =
+        adminVotesCache.length > 0
+          ? new Date(adminVotesCache[0].created_at).toLocaleString()
+          : 'No votes yet';
+
+      // Edit Options Inputs
+      const editContainer = document.getElementById('editOptionsInputs');
+      editContainer.innerHTML = pollOptions
+        .map((opt, idx) => `
+          <div class="field">
+            <label for="optEdit_${opt.id}">Option 0${idx + 1}</label>
+            <input type="text" id="optEdit_${opt.id}" data-id="${opt.id}" value="${escapeHtml(opt.option_name)}" required />
+          </div>
+        `)
+        .join('');
+
+      // Votes Activity Table
+      const optMap = {};
+      pollOptions.forEach((o) => { optMap[o.id] = o.option_name; });
+      const tbody = document.getElementById('votesTableBody');
+      if (adminVotesCache.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--ink-muted);">No votes recorded yet.</td></tr>';
+      } else {
+        tbody.innerHTML = adminVotesCache
+          .slice(0, 100)
+          .map((v, i) => `
+            <tr>
+              <td>${adminVotesCache.length - i}</td>
+              <td><strong>${escapeHtml(optMap[v.option_id] || 'Unknown')}</strong></td>
+              <td style="font-family:monospace; color:var(--ink-soft);">${v.user_id.slice(0, 8)}&hellip;</td>
+              <td>${new Date(v.created_at).toLocaleString()}</td>
+            </tr>
+          `)
+          .join('');
+      }
+    }
+
+    async function togglePollStatus() {
+      const nextStatus = !currentPoll.is_active;
+      try {
+        const { error } = await supabaseClient
+          .from('polls')
+          .update({ is_active: nextStatus })
+          .eq('id', currentPoll.id);
+
+        if (error) throw error;
+        currentPoll.is_active = nextStatus;
+        renderAdminDashboard();
+        showAlert('adminAlert', `Voting is now ${nextStatus ? 'ACTIVE' : 'CLOSED'}.`, 'success');
+      } catch (err) {
+        showAlert('adminAlert', err.message || 'Could not update poll status.', 'error');
+      }
+    }
+
+    document.getElementById('editOptionsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setLoading('saveOptionsBtn', true, 'Save Option Names');
+      try {
+        const inputs = document.querySelectorAll('#editOptionsInputs input');
+        for (const inp of inputs) {
+          const id = inp.dataset.id;
+          const newName = inp.value.trim();
+          if (!newName) continue;
+          const { error } = await supabaseClient
+            .from('poll_options')
+            .update({ option_name: newName })
+            .eq('id', id);
+          if (error) throw error;
+        }
+        await loadAdminData();
+        showAlert('adminAlert', 'Voting option names updated successfully.', 'success');
+      } catch (err) {
+        showAlert('adminAlert', err.message || 'Failed to save option names.', 'error');
+      } finally {
+        setLoading('saveOptionsBtn', false, 'Save Option Names');
+      }
+    });
+
+    function exportCSV() {
+      const optMap = {};
+      pollOptions.forEach((o) => { optMap[o.id] = o.option_name; });
+
+      const rows = [['Vote ID', 'Option', 'Voter User ID', 'Timestamp (ISO)']];
+      adminVotesCache.forEach((v) => {
+        rows.push([
+          v.id,
+          optMap[v.option_id] || 'Unknown',
+          v.user_id,
+          v.created_at
+        ]);
+      });
+
+      const csvContent = rows
+        .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bonzer-world-votes-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
 </body>
 </html>
-
