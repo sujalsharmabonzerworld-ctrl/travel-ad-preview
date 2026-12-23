@@ -441,13 +441,14 @@
 
     .modal {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       background: var(--surface);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
       padding: 36px 32px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
       position: relative;
+      text-align: center;
       animation: slideUp 260ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -501,13 +502,13 @@
       gap: 8px;
       background: var(--surface-muted);
       border: 1px solid var(--border);
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       color: var(--ink);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .field {
@@ -544,13 +545,6 @@
       background: #fff;
     }
 
-    .field input.otp-input {
-      letter-spacing: 0.35em;
-      text-align: center;
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
     .alert {
       padding: 12px 14px;
       border-radius: var(--radius-sm);
@@ -558,6 +552,7 @@
       margin-bottom: 18px;
       display: none;
       line-height: 1.45;
+      text-align: left;
     }
 
     .alert.show { display: block; }
@@ -877,7 +872,7 @@
         <div class="container">
           <div class="section-header" id="votingHeader">
             <h2>Select One Name</h2>
-            <p>Each verified email address is eligible for one permanent vote.</p>
+            <p>Click on your preferred option to cast your vote directly.</p>
           </div>
 
           <div id="pollLoading" class="loading-block">
@@ -904,7 +899,7 @@
           <div id="voteSuccess" class="state-card hidden">
             <div class="state-icon success">&#10003;</div>
             <h2>THANK YOU FOR VOTING!</h2>
-            <p>Your vote has been successfully submitted. We appreciate your participation in Bonzer World.</p>
+            <p>Your vote has been recorded. Thank you for being part of Bonzer World.</p>
             <button class="btn-primary" onclick="resetToHome()">Back to Home</button>
           </div>
         </div>
@@ -956,9 +951,9 @@
 
           <div class="kpi-grid">
             <div class="kpi-card">
-              <div class="kpi-label">Total Verified Votes</div>
+              <div class="kpi-label">Total Votes</div>
               <div class="kpi-value" id="kpiTotal">0</div>
-              <div class="kpi-sub">Unique verified voters</div>
+              <div class="kpi-sub">Submitted votes</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label" id="kpiOpt1Label">CLOCKATE</div>
@@ -1005,7 +1000,7 @@
                   <tr>
                     <th>#</th>
                     <th>Selected Option</th>
-                    <th>Voter ID (Anonymous Ref)</th>
+                    <th>Mode</th>
                     <th>Timestamp (Local)</th>
                   </tr>
                 </thead>
@@ -1022,60 +1017,21 @@
 
   </main>
 
+  <!-- Direct Vote Confirmation Modal (No Email / No OTP) -->
   <div class="modal-backdrop" id="voteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <button class="modal-close" onclick="closeVoteModal()" aria-label="Close">&times;</button>
-
-      <div id="stepEmail">
-        <div class="modal-step-badge">Step 1 of 3 &mdash; Identity Verification</div>
-        <h3 id="modalTitle">Verify Your Email</h3>
-        <p class="modal-sub">We will send a one-time verification code to ensure every voter casts only one vote.</p>
-        <div class="selected-pill">Selected: <span id="selectedOptionName1"></span></div>
-        <div id="step1Alert" class="alert error"></div>
-        <form id="emailForm">
-          <div class="field">
-            <label for="voterEmail">Email Address</label>
-            <input type="email" id="voterEmail" required placeholder="you@example.com" autocomplete="email" />
-          </div>
-          <div class="modal-actions">
-            <button type="submit" class="btn-primary" style="width:100%;" id="sendOtpBtn">Send Verification Code</button>
-            <button type="button" class="link-btn" onclick="closeVoteModal()">Cancel and choose another option</button>
-          </div>
-        </form>
+      <div class="modal-step-badge">Direct Vote</div>
+      <h3 id="modalTitle">Confirm Your Choice</h3>
+      <p class="modal-sub">Tap below to submit your vote directly for Bonzer World.</p>
+      <div class="selected-pill">Selected: <span id="selectedOptionName"></span></div>
+      <div id="voteModalAlert" class="alert error"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" style="width:100%;" id="confirmVoteBtn" onclick="submitDirectVote()">
+          Submit Vote Now
+        </button>
+        <button type="button" class="link-btn" onclick="closeVoteModal()">Cancel</button>
       </div>
-
-      <div id="stepOtp" class="hidden">
-        <div class="modal-step-badge">Step 2 of 3 &mdash; Enter Code</div>
-        <h3>Enter Verification Code</h3>
-        <p class="modal-sub">Enter the verification code sent to <strong id="otpEmailDisplay"></strong>.</p>
-        <div id="step2Alert" class="alert"></div>
-        <form id="otpForm">
-          <div class="field">
-            <label for="otpCode">One-Time Code</label>
-            <input type="text" id="otpCode" class="otp-input" inputmode="numeric" required placeholder="000000" maxlength="8" autocomplete="one-time-code" />
-          </div>
-          <div class="modal-actions">
-            <button type="submit" class="btn-primary" style="width:100%;" id="verifyOtpBtn">Verify Code</button>
-            <button type="button" class="link-btn" id="resendOtpBtn" onclick="resendOtp()">Resend verification code</button>
-            <button type="button" class="link-btn" onclick="showModalStep('stepEmail')">Change email address</button>
-          </div>
-        </form>
-      </div>
-
-      <div id="stepConfirm" class="hidden">
-        <div class="modal-step-badge">Step 3 of 3 &mdash; Final Confirmation</div>
-        <h3>Confirm Your Vote</h3>
-        <p class="modal-sub">You are verified as <strong id="verifiedEmailDisplay"></strong>. Votes are permanent and cannot be changed once submitted.</p>
-        <div class="selected-pill">Your Vote: <span id="selectedOptionName3"></span></div>
-        <div id="step3Alert" class="alert error"></div>
-        <div class="modal-actions">
-          <button type="button" class="btn-primary" style="width:100%;" id="confirmVoteBtn" onclick="submitFinalVote()">
-            Confirm &amp; Submit Vote
-          </button>
-          <button type="button" class="link-btn" onclick="closeVoteModal()">Cancel</button>
-        </div>
-      </div>
-
     </div>
   </div>
 
@@ -1103,7 +1059,6 @@
     let currentPoll = null;
     let pollOptions = [];
     let selectedOption = null;
-    let voterEmail = '';
     let adminVotesCache = [];
 
     document.getElementById('footerYear').textContent = new Date().getFullYear();
@@ -1274,145 +1229,30 @@
       selectedOption = pollOptions.find((o) => o.id === optionId);
       if (!selectedOption) return;
 
-      document.getElementById('selectedOptionName1').textContent = selectedOption.option_name;
-      document.getElementById('selectedOptionName3').textContent = selectedOption.option_name;
-      clearAlert('step1Alert');
-      clearAlert('step2Alert');
-      clearAlert('step3Alert');
-      showModalStep('stepEmail');
+      document.getElementById('selectedOptionName').textContent = selectedOption.option_name;
+      clearAlert('voteModalAlert');
       document.getElementById('voteModal').classList.add('open');
-      setTimeout(() => document.getElementById('voterEmail').focus(), 100);
     }
 
     function closeVoteModal() {
       document.getElementById('voteModal').classList.remove('open');
     }
 
-    function showModalStep(stepId) {
-      ['stepEmail', 'stepOtp', 'stepConfirm'].forEach((id) => {
-        document.getElementById(id).classList.toggle('hidden', id !== stepId);
-      });
-    }
-
-    document.getElementById('emailForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      clearAlert('step1Alert');
-      voterEmail = document.getElementById('voterEmail').value.trim().toLowerCase();
-
-      if (!voterEmail) {
-        showAlert('step1Alert', 'Please enter a valid email address.');
-        return;
-      }
-
-      setLoading('sendOtpBtn', true, 'Send Verification Code');
-      try {
-        const { error } = await supabaseClient.auth.signInWithOtp({
-          email: voterEmail,
-          options: { shouldCreateUser: true }
-        });
-
-        if (error) throw error;
-
-        document.getElementById('otpEmailDisplay').textContent = voterEmail;
-        document.getElementById('otpCode').value = '';
-        showModalStep('stepOtp');
-        showAlert('step2Alert', 'Verification code sent. Please check your inbox (and spam folder).', 'success');
-        setTimeout(() => document.getElementById('otpCode').focus(), 100);
-      } catch (err) {
-        showAlert('step1Alert', err.message || 'Could not send OTP. Please try again.');
-      } finally {
-        setLoading('sendOtpBtn', false, 'Send Verification Code');
-      }
-    });
-
-    async function resendOtp() {
-      clearAlert('step2Alert');
-      if (!voterEmail) return;
-      try {
-        const { error } = await supabaseClient.auth.signInWithOtp({
-          email: voterEmail,
-          options: { shouldCreateUser: true }
-        });
-        if (error) throw error;
-        showAlert('step2Alert', 'A new verification code has been sent to your email.', 'success');
-      } catch (err) {
-        showAlert('step2Alert', err.message || 'Failed to resend code.');
-      }
-    }
-
-    document.getElementById('otpForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      clearAlert('step2Alert');
-      const token = document.getElementById('otpCode').value.trim();
-
-      if (!token) {
-        showAlert('step2Alert', 'Please enter the verification code.');
-        return;
-      }
-
-      setLoading('verifyOtpBtn', true, 'Verify Code');
-      try {
-        const { data, error } = await supabaseClient.auth.verifyOtp({
-          email: voterEmail,
-          token,
-          type: 'email'
-        });
-
-        if (error) {
-          throw new Error(
-            error.message.toLowerCase().includes('expired')
-              ? 'This verification code has expired. Please request a new code.'
-              : 'Invalid verification code. Please check and try again.'
-          );
-        }
-
-        const { data: alreadyVoted, error: checkErr } = await supabaseClient.rpc('has_user_voted', {
-          p_poll_id: currentPoll.id
-        });
-
-        if (!checkErr && alreadyVoted) {
-          await supabaseClient.auth.signOut();
-          showAlert('step2Alert', 'This email address has already submitted a vote for this poll. Only one vote is allowed per person.', 'error');
-          return;
-        }
-
-        document.getElementById('verifiedEmailDisplay').textContent = data.user.email || voterEmail;
-        clearAlert('step3Alert');
-        showModalStep('stepConfirm');
-      } catch (err) {
-        showAlert('step2Alert', err.message || 'Verification failed. Please try again.', 'error');
-      } finally {
-        setLoading('verifyOtpBtn', false, 'Verify Code');
-      }
-    });
-
-    async function submitFinalVote() {
-      clearAlert('step3Alert');
-      setLoading('confirmVoteBtn', true, 'Confirm & Submit Vote');
+    async function submitDirectVote() {
+      if (!selectedOption || !currentPoll) return;
+      clearAlert('voteModalAlert');
+      setLoading('confirmVoteBtn', true, 'Submit Vote Now');
 
       try {
-        const { data: userData, error: userErr } = await supabaseClient.auth.getUser();
-        if (userErr || !userData.user) {
-          throw new Error('Your verification session expired. Please verify your email again.');
-        }
-
         const { error: insertErr } = await supabaseClient.from('votes').insert({
           poll_id: currentPoll.id,
           option_id: selectedOption.id,
-          user_id: userData.user.id
+          user_id: null
         });
 
         if (insertErr) {
-          if (insertErr.code === '23505') {
-            throw new Error('Duplicate vote prevented: This verified email has already voted in this poll.');
-          }
-          if (insertErr.code === '42501') {
-            throw new Error('Voting is currently closed or not permitted at this time.');
-          }
           throw insertErr;
         }
-
-        await supabaseClient.auth.signOut();
 
         closeVoteModal();
         document.getElementById('optionsGrid').classList.add('hidden');
@@ -1420,9 +1260,9 @@
         document.getElementById('voteSuccess').classList.remove('hidden');
         document.getElementById('voteSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
       } catch (err) {
-        showAlert('step3Alert', err.message || 'Failed to submit vote. Please try again.', 'error');
+        showAlert('voteModalAlert', err.message || 'Failed to submit vote. Please try again.', 'error');
       } finally {
-        setLoading('confirmVoteBtn', false, 'Confirm & Submit Vote');
+        setLoading('confirmVoteBtn', false, 'Submit Vote Now');
       }
     }
 
@@ -1620,7 +1460,7 @@
             <tr>
               <td>${adminVotesCache.length - i}</td>
               <td><strong>${escapeHtml(optMap[v.option_id] || 'Unknown')}</strong></td>
-              <td style="font-family:monospace; color:var(--ink-soft);">${v.user_id.slice(0, 8)}&hellip;</td>
+              <td style="color:var(--ink-soft);">Direct Link</td>
               <td>${new Date(v.created_at).toLocaleString()}</td>
             </tr>
           `)
@@ -1673,12 +1513,12 @@
       const optMap = {};
       pollOptions.forEach((o) => { optMap[o.id] = o.option_name; });
 
-      const rows = [['Vote ID', 'Option', 'Voter User ID', 'Timestamp (ISO)']];
+      const rows = [['Vote ID', 'Option', 'Mode', 'Timestamp (ISO)']];
       adminVotesCache.forEach((v) => {
         rows.push([
           v.id,
           optMap[v.option_id] || 'Unknown',
-          v.user_id,
+          'Direct Link',
           v.created_at
         ]);
       });
